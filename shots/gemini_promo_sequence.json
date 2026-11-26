@@ -1,0 +1,263 @@
+{
+  "project": "gemini_study",
+  "title": "Google Gemini — 18th Century Royal Study",
+  "fps": 24,
+  "frame_start": 1,
+  "frame_end": 672,
+  "cues": {
+    "argon_on": 84,
+    "argon_glitch": 118,
+    "argon_pop": 140,
+    "turret_swap": 174,
+    "carbon_on": 204,
+    "card_rewrite": 244,
+    "hydrogen_on": 336,
+    "neon_on": 478
+  },
+  "shots": [
+    {
+      "id": "shot_01_wide_establishing",
+      "label": "Wide — Georgian Study Dormant",
+      "camera": "Cam_Wide_Off",
+      "start_frame": 1,
+      "end_frame": 64,
+      "lens_mm": 34.0,
+      "aperture_fstop": 3.8,
+      "keyframes": [
+        {
+          "frame": 1,
+          "camera_loc": [0.04, -2.58, 0.61],
+          "target_loc": [0.0, -0.02, 0.25],
+          "lens_mm": 34.0
+        },
+        {
+          "frame": 64,
+          "camera_loc": [0.0, -2.44, 0.58],
+          "target_loc": [0.0, -0.02, 0.25],
+          "lens_mm": 35.0
+        }
+      ],
+      "previews": [
+        {"slot": "start", "frame": 12, "caption": "Wide Establishing (Dormant Study)"},
+        {"slot": "peak", "frame": 38, "caption": "Candle & Moonlit Oak Drift"},
+        {"slot": "end", "frame": 60, "caption": "Settle Before Argon"}
+      ]
+    },
+    {
+      "id": "shot_02_argon_overload",
+      "label": "Apparatus I — Argon Lights Up & Shorts Out",
+      "camera": "Cam_Argon_Carbon",
+      "start_frame": 65,
+      "end_frame": 164,
+      "lens_mm": 48.0,
+      "aperture_fstop": 2.8,
+      "keyframes": [
+        {
+          "frame": 65,
+          "camera_loc": [-0.85, -0.78, 0.16],
+          "target_loc": [-0.85, -0.34, 0.08],
+          "lens_mm": 54.0
+        },
+        {
+          "frame": 94,
+          "camera_loc": [-0.83, -0.95, 0.28],
+          "target_loc": [-0.83, -0.06, 0.25],
+          "lens_mm": 45.0
+        },
+        {
+          "frame": 138,
+          "camera_loc": [-0.79, -0.97, 0.29],
+          "target_loc": [-0.82, -0.06, 0.25],
+          "lens_mm": 45.0
+        },
+        {
+          "frame": 141,
+          "camera_loc": [-0.805, -0.955, 0.302],
+          "target_loc": [-0.82, -0.06, 0.25],
+          "lens_mm": 45.0
+        },
+        {
+          "frame": 144,
+          "camera_loc": [-0.778, -0.978, 0.282],
+          "target_loc": [-0.82, -0.06, 0.25],
+          "lens_mm": 45.0
+        },
+        {
+          "frame": 164,
+          "camera_loc": [-0.78, -0.98, 0.31],
+          "target_loc": [-0.84, -0.06, 0.27],
+          "lens_mm": 44.0
+        }
+      ],
+      "previews": [
+        {"slot": "start", "frame": 74, "caption": "Parchment I — Clean 'Argon' Card"},
+        {"slot": "peak", "frame": 126, "caption": "Argon Overloads & Arcs Sideways"},
+        {"slot": "end", "frame": 152, "caption": "Burnt-Out Scorched Tube & Smoke"}
+      ]
+    },
+    {
+      "id": "shot_03_turret_swap_and_carbon",
+      "label": "Apparatus I — Turret Rejects Argon -> Carbon",
+      "camera": "Cam_Argon_Carbon",
+      "start_frame": 165,
+      "end_frame": 296,
+      "lens_mm": 46.0,
+      "aperture_fstop": 2.8,
+      "keyframes": [
+        {
+          "frame": 165,
+          "camera_loc": [-0.78, -0.98, 0.31],
+          "target_loc": [-0.84, -0.06, 0.27],
+          "lens_mm": 44.0
+        },
+        {
+          "frame": 212,
+          "camera_loc": [-0.84, -0.94, 0.31],
+          "target_loc": [-0.85, -0.05, 0.26],
+          "lens_mm": 48.0
+        },
+        {
+          "frame": 244,
+          "camera_loc": [-0.85, -0.82, 0.21],
+          "target_loc": [-0.85, -0.32, 0.10],
+          "lens_mm": 52.0
+        },
+        {
+          "frame": 296,
+          "camera_loc": [-0.85, -0.80, 0.21],
+          "target_loc": [-0.85, -0.32, 0.10],
+          "lens_mm": 53.0
+        }
+      ],
+      "previews": [
+        {"slot": "start", "frame": 186, "caption": "Turret Swings Smoking Argon Away"},
+        {"slot": "peak", "frame": 218, "caption": "Carbon Crystal Core Ignites Cleanly"},
+        {"slot": "end", "frame": 284, "caption": "Parchment Strikeout Argon -> Carbon"}
+      ]
+    },
+    {
+      "id": "shot_04_hydrogen_label_to_balmer",
+      "label": "Apparatus II — Hydrogen & Flint Prism",
+      "camera": "Cam_Hydrogen",
+      "start_frame": 297,
+      "end_frame": 408,
+      "lens_mm": 48.0,
+      "aperture_fstop": 2.8,
+      "keyframes": [
+        {
+          "frame": 297,
+          "camera_loc": [-0.04, -0.78, 0.16],
+          "target_loc": [-0.04, -0.34, 0.08],
+          "lens_mm": 54.0
+        },
+        {
+          "frame": 338,
+          "camera_loc": [0.06, -0.96, 0.29],
+          "target_loc": [0.08, -0.05, 0.24],
+          "lens_mm": 46.0
+        },
+        {
+          "frame": 408,
+          "camera_loc": [0.22, -0.94, 0.31],
+          "target_loc": [0.16, -0.03, 0.25],
+          "lens_mm": 48.0
+        }
+      ],
+      "previews": [
+        {"slot": "start", "frame": 308, "caption": "Parchment II — 'Hydrogen' Card"},
+        {"slot": "peak", "frame": 362, "caption": "Rose/Cyan Balmer Discharge"},
+        {"slot": "end", "frame": 400, "caption": "Flint Prism & Balmer Line Screen"}
+      ]
+    },
+    {
+      "id": "shot_05_neon_label_to_column",
+      "label": "Apparatus III — Neon Striated Column",
+      "camera": "Cam_Neon",
+      "start_frame": 409,
+      "end_frame": 520,
+      "lens_mm": 48.0,
+      "aperture_fstop": 2.8,
+      "keyframes": [
+        {
+          "frame": 409,
+          "camera_loc": [0.85, -0.78, 0.16],
+          "target_loc": [0.85, -0.34, 0.08],
+          "lens_mm": 54.0
+        },
+        {
+          "frame": 466,
+          "camera_loc": [0.92, -0.96, 0.28],
+          "target_loc": [0.85, -0.02, 0.24],
+          "lens_mm": 48.0
+        },
+        {
+          "frame": 520,
+          "camera_loc": [0.78, -0.98, 0.33],
+          "target_loc": [0.85, 0.0, 0.28],
+          "lens_mm": 46.0
+        }
+      ],
+      "previews": [
+        {"slot": "start", "frame": 422, "caption": "Parchment III — 'Neon' Card"},
+        {"slot": "peak", "frame": 490, "caption": "Cathode Glow & Faraday Dark Space"},
+        {"slot": "end", "frame": 514, "caption": "Standing Vermilion Striations"}
+      ]
+    },
+    {
+      "id": "shot_06_study_hero_trio",
+      "label": "Hero Sweep — Carbon, Hydrogen & Neon",
+      "camera": "Cam_Flyby",
+      "start_frame": 521,
+      "end_frame": 600,
+      "lens_mm": 40.0,
+      "aperture_fstop": 3.4,
+      "keyframes": [
+        {
+          "frame": 521,
+          "camera_loc": [1.05, -1.32, 0.46],
+          "target_loc": [0.12, -0.04, 0.24],
+          "lens_mm": 40.0
+        },
+        {
+          "frame": 600,
+          "camera_loc": [-0.95, -1.36, 0.50],
+          "target_loc": [-0.10, -0.02, 0.24],
+          "lens_mm": 40.0
+        }
+      ],
+      "previews": [
+        {"slot": "start", "frame": 528, "caption": "Sweep Past Neon & Balmer"},
+        {"slot": "peak", "frame": 560, "caption": "Center Hydrogen Prism & Coil"},
+        {"slot": "end", "frame": 594, "caption": "Sweep Across Voltaic Carbon Arc"}
+      ]
+    },
+    {
+      "id": "shot_07_wide_resolve",
+      "label": "Resolve — Living Study Tableau",
+      "camera": "Cam_Wide_Off",
+      "start_frame": 601,
+      "end_frame": 672,
+      "lens_mm": 34.0,
+      "aperture_fstop": 3.8,
+      "keyframes": [
+        {
+          "frame": 601,
+          "camera_loc": [-0.04, -2.40, 0.58],
+          "target_loc": [0.0, -0.02, 0.25],
+          "lens_mm": 35.0
+        },
+        {
+          "frame": 672,
+          "camera_loc": [0.0, -2.56, 0.61],
+          "target_loc": [0.0, -0.02, 0.25],
+          "lens_mm": 34.0
+        }
+      ],
+      "previews": [
+        {"slot": "start", "frame": 608, "caption": "Wide Pullback — All 3 Active"},
+        {"slot": "peak", "frame": 638, "caption": "Georgian Study Harmonious Glow"},
+        {"slot": "end", "frame": 668, "caption": "Final Moonlit Study Resolve"}
+      ]
+    }
+  ]
+}

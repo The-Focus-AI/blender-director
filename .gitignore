@@ -1,0 +1,40 @@
+# Dependencies & OS
+node_modules/
+.DS_Store
+._*
+.env
+.env.*
+*.log
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+.venv/
+
+# Blender scenes, backups & simulation caches
+*.blend
+*.blend1
+*.blend2
+*.vdb
+*.bphys
+*.exr
+*.hdr
+waveletNoiseTile.bin
+
+# Rendered outputs, generated textures, storyboards & study artifacts
+renders/
+storyboard/
+textures/
+studies/textures/
+studies/cache_*/
+studies/frames_*/
+studies/report/
+studies/*.png
+studies/*.jpg
+studies/*.jpeg
+studies/*.mp4
+studies/*.mov
+
+# Studio runtime working directory & E2E screenshots
+studio/work/
+tests/e2e/screenshots/

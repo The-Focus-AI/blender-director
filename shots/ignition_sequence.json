@@ -1,0 +1,208 @@
+{
+  "title": "Emission Spectra Lab — 9-Shot Multi-Cam Ignition & Calm Finale (30s)",
+  "fps": 24,
+  "frame_start": 1,
+  "frame_end": 720,
+  "rim_light_energy": [
+    [1, 15.0],
+    [64, 14.5],
+    [240, 11.5],
+    [480, 9.0],
+    [626, 8.0],
+    [720, 8.0]
+  ],
+  "cues": {
+    "methane_on": {
+      "label": "Methane Burner",
+      "color": "#ff8c2b",
+      "interp": "BEZIER",
+      "keys": [[1, 0.0], [104, 0.0], [109, 0.16], [116, 0.58], [125, 1.24], [136, 1.0], [720, 1.0]]
+    },
+    "psu_left_on": {
+      "label": "PSU Left (Argon/Neon)",
+      "color": "#ef4444",
+      "interp": "LINEAR",
+      "keys": [[1, 0.0], [186, 0.0], [191, 1.0], [720, 1.0]]
+    },
+    "argon_on": {
+      "label": "Argon Tube",
+      "color": "#a855f7",
+      "interp": "LINEAR",
+      "keys": [[1, 0.0], [192, 0.0], [196, 0.24], [199, 0.06], [204, 0.68], [207, 0.26], [214, 1.22], [224, 1.0], [720, 1.0]]
+    },
+    "bunsen_on": {
+      "label": "Bunsen Burner",
+      "color": "#38bdf8",
+      "interp": "BEZIER",
+      "keys": [[1, 0.0], [274, 0.0], [279, 0.18], [286, 0.65], [294, 1.20], [304, 1.0], [720, 1.0]]
+    },
+    "neon_on": {
+      "label": "Neon Tube",
+      "color": "#fb7185",
+      "interp": "LINEAR",
+      "keys": [[1, 0.0], [358, 0.0], [362, 0.18], [365, 0.05], [370, 0.62], [373, 0.22], [381, 1.28], [391, 1.0], [720, 1.0]]
+    },
+    "psu_right_on": {
+      "label": "PSU Right (H2/He)",
+      "color": "#f43f5e",
+      "interp": "LINEAR",
+      "keys": [[1, 0.0], [438, 0.0], [443, 1.0], [720, 1.0]]
+    },
+    "hydrogen_on": {
+      "label": "Hydrogen Tube",
+      "color": "#60a5fa",
+      "interp": "LINEAR",
+      "keys": [[1, 0.0], [444, 0.0], [448, 0.25], [451, 0.08], [456, 0.72], [463, 1.20], [471, 1.0], [720, 1.0]]
+    },
+    "helium_on": {
+      "label": "Helium Tube",
+      "color": "#facc15",
+      "interp": "LINEAR",
+      "keys": [[1, 0.0], [516, 0.0], [520, 0.28], [523, 0.10], [528, 0.78], [535, 1.22], [544, 1.0], [720, 1.0]]
+    },
+    "propane_on": {
+      "label": "Propane Burner",
+      "color": "#f97316",
+      "interp": "BEZIER",
+      "keys": [[1, 0.0], [590, 0.0], [595, 0.18], [602, 0.62], [610, 1.28], [620, 1.0], [720, 1.0]]
+    }
+  },
+  "shots": [
+    {
+      "shot_number": 1,
+      "camera_name": "Cam_01_WideOff",
+      "title": "Wide Establishing (All OFF)",
+      "handle": "Calm Wide Push",
+      "frame_start": 1,
+      "frame_end": 64,
+      "keys": [
+        {"frame": 1,  "cam": [0.00, -2.20, 0.44], "tgt": [0.00, 0.03, 0.14], "lens": 38.0, "fstop": 6.3},
+        {"frame": 64, "cam": [0.00, -2.02, 0.42], "tgt": [0.00, 0.03, 0.14], "lens": 38.0, "fstop": 6.3}
+      ]
+    },
+    {
+      "shot_number": 2,
+      "camera_name": "Cam_02_Methane",
+      "title": "Methane — Macro Label Tilt-Up",
+      "handle": "Macro Label Tilt-Up",
+      "frame_start": 65,
+      "frame_end": 148,
+      "keys": [
+        {"frame": 65,  "cam": [-0.88, -0.44, 0.15], "tgt": [-0.84, -0.105, 0.005], "lens": 58.0, "fstop": 3.5},
+        {"frame": 84,  "cam": [-0.88, -0.44, 0.15], "tgt": [-0.84, -0.105, 0.005], "lens": 58.0, "fstop": 3.5},
+        {"frame": 104, "cam": [-0.90, -0.54, 0.23], "tgt": [-0.84,  0.02,  0.16],  "lens": 46.0, "fstop": 3.2},
+        {"frame": 148, "cam": [-0.88, -0.56, 0.23], "tgt": [-0.84,  0.02,  0.17],  "lens": 46.0, "fstop": 3.2}
+      ]
+    },
+    {
+      "shot_number": 3,
+      "camera_name": "Cam_03_Argon",
+      "title": "Argon — Low-Angle Rack Focus",
+      "handle": "Low Bench Rack Focus",
+      "frame_start": 149,
+      "frame_end": 236,
+      "keys": [
+        {"frame": 149, "cam": [-0.62, -0.48, 0.13], "tgt": [-0.56, -0.105, 0.005], "focus": [-0.56, -0.105, 0.005], "lens": 42.0, "fstop": 2.4},
+        {"frame": 174, "cam": [-0.61, -0.49, 0.13], "tgt": [-0.56, -0.105, 0.005], "focus": [-0.56, -0.105, 0.005], "lens": 42.0, "fstop": 2.4},
+        {"frame": 194, "cam": [-0.58, -0.56, 0.14], "tgt": [-0.56,  0.04,  0.15],  "focus": [-0.56,  0.045, 0.17],  "lens": 38.0, "fstop": 2.6},
+        {"frame": 236, "cam": [-0.56, -0.58, 0.16], "tgt": [-0.56,  0.04,  0.16],  "focus": [-0.56,  0.045, 0.17],  "lens": 38.0, "fstop": 2.8}
+      ]
+    },
+    {
+      "shot_number": 4,
+      "camera_name": "Cam_04_Bunsen",
+      "title": "Bunsen — High Crane Drop",
+      "handle": "Overhead Crane Drop",
+      "frame_start": 237,
+      "frame_end": 312,
+      "keys": [
+        {"frame": 237, "cam": [-0.16, -0.38, 0.34], "tgt": [-0.28, -0.105, 0.005], "lens": 48.0, "fstop": 3.5},
+        {"frame": 254, "cam": [-0.16, -0.38, 0.34], "tgt": [-0.28, -0.105, 0.005], "lens": 48.0, "fstop": 3.5},
+        {"frame": 274, "cam": [-0.20, -0.54, 0.20], "tgt": [-0.28,  0.00,  0.15],  "lens": 44.0, "fstop": 3.2},
+        {"frame": 312, "cam": [-0.22, -0.56, 0.21], "tgt": [-0.28,  0.00,  0.16],  "lens": 44.0, "fstop": 3.2}
+      ]
+    },
+    {
+      "shot_number": 5,
+      "camera_name": "Cam_05_NeonDanger",
+      "title": "Neon — Lateral Parallax to DANGER",
+      "handle": "Lateral Parallax Reveal",
+      "frame_start": 313,
+      "frame_end": 400,
+      "keys": [
+        {"frame": 313, "cam": [-0.15, -0.44, 0.14], "tgt": [ 0.00, -0.105, 0.005], "lens": 52.0, "fstop": 3.5},
+        {"frame": 334, "cam": [-0.14, -0.44, 0.14], "tgt": [ 0.00, -0.105, 0.005], "lens": 52.0, "fstop": 3.5},
+        {"frame": 358, "cam": [ 0.10, -0.64, 0.22], "tgt": [-0.06,  0.06,  0.15],  "lens": 38.0, "fstop": 3.8},
+        {"frame": 400, "cam": [ 0.12, -0.65, 0.22], "tgt": [-0.06,  0.06,  0.15],  "lens": 38.0, "fstop": 3.8}
+      ]
+    },
+    {
+      "shot_number": 6,
+      "camera_name": "Cam_06_Hydrogen",
+      "title": "Hydrogen — Bench-Skim Pullback",
+      "handle": "Bench-Skim Pullback",
+      "frame_start": 401,
+      "frame_end": 478,
+      "keys": [
+        {"frame": 401, "cam": [0.28, -0.34, 0.10], "tgt": [0.28, -0.105, 0.005], "lens": 52.0, "fstop": 3.5},
+        {"frame": 418, "cam": [0.28, -0.34, 0.10], "tgt": [0.28, -0.105, 0.005], "lens": 52.0, "fstop": 3.5},
+        {"frame": 442, "cam": [0.28, -0.64, 0.21], "tgt": [0.29,  0.04,  0.15],  "lens": 42.0, "fstop": 3.2},
+        {"frame": 478, "cam": [0.28, -0.68, 0.22], "tgt": [0.29,  0.04,  0.15],  "lens": 42.0, "fstop": 3.2}
+      ]
+    },
+    {
+      "shot_number": 7,
+      "camera_name": "Cam_07_Helium",
+      "title": "Helium — Right-to-Left Arc Orbit",
+      "handle": "Arc Orbit Around Stand",
+      "frame_start": 479,
+      "frame_end": 552,
+      "keys": [
+        {"frame": 479, "cam": [0.74, -0.44, 0.14], "tgt": [0.56, -0.105, 0.005], "lens": 50.0, "fstop": 3.5},
+        {"frame": 496, "cam": [0.73, -0.44, 0.14], "tgt": [0.56, -0.105, 0.005], "lens": 50.0, "fstop": 3.5},
+        {"frame": 518, "cam": [0.46, -0.60, 0.21], "tgt": [0.56,  0.04,  0.16],  "lens": 44.0, "fstop": 3.2},
+        {"frame": 552, "cam": [0.44, -0.61, 0.21], "tgt": [0.56,  0.04,  0.16],  "lens": 44.0, "fstop": 3.2}
+      ]
+    },
+    {
+      "shot_number": 8,
+      "camera_name": "Cam_08_Propane",
+      "title": "Propane — Diagonal Push-In",
+      "handle": "Diagonal Side Push-In",
+      "frame_start": 553,
+      "frame_end": 626,
+      "keys": [
+        {"frame": 553, "cam": [1.02, -0.52, 0.14], "tgt": [0.84, -0.105, 0.005], "lens": 48.0, "fstop": 3.5},
+        {"frame": 570, "cam": [1.01, -0.52, 0.14], "tgt": [0.84, -0.105, 0.005], "lens": 48.0, "fstop": 3.5},
+        {"frame": 590, "cam": [0.90, -0.54, 0.22], "tgt": [0.84,  0.01,  0.16],  "lens": 46.0, "fstop": 3.2},
+        {"frame": 626, "cam": [0.88, -0.55, 0.22], "tgt": [0.84,  0.01,  0.17],  "lens": 46.0, "fstop": 3.2}
+      ]
+    },
+    {
+      "shot_number": 9,
+      "camera_name": "Cam_09_SlowFinale",
+      "title": "Wide Hero Finale (Calm Drift)",
+      "handle": "Stately Wide Drift",
+      "frame_start": 627,
+      "frame_end": 720,
+      "keys": [
+        {"frame": 627, "cam": [0.12, -2.06, 0.42], "tgt": [0.00, 0.03, 0.14], "lens": 38.0, "fstop": 6.3},
+        {"frame": 720, "cam": [0.00, -2.22, 0.44], "tgt": [0.00, 0.03, 0.14], "lens": 38.0, "fstop": 6.3}
+      ]
+    }
+  ],
+  "storyboard_frames": [
+    {"beat": 1,  "frame": 24,  "title": "01 • Wide Dark Lab (All OFF)",       "note": "Cam_01_WideOff: Calm push on dark bench before ignitions begin."},
+    {"beat": 2,  "frame": 74,  "title": "02 • Methane Label (Tilt-Up Start)", "note": "Cam_02_Methane: Opens tight on handwritten Methane tape."},
+    {"beat": 3,  "frame": 128, "title": "03 • Methane Flame Fires Up",         "note": "Cam_02_Methane: Tilts up to brass nozzle as flame whooshes up."},
+    {"beat": 4,  "frame": 162, "title": "04 • Argon Label (Rack Focus Start)", "note": "Cam_03_Argon: Low bench angle focused on Argon tape in foreground."},
+    {"beat": 5,  "frame": 218, "title": "05 • Argon Violet Rack Focus",        "note": "Cam_03_Argon: Racks focus to capillary as PSU_Left strikes violet."},
+    {"beat": 6,  "frame": 246, "title": "06 • Bunsen Label (High Crane)",      "note": "Cam_04_Bunsen: Steep 3/4 crane angle reading Bunsen label."},
+    {"beat": 7,  "frame": 298, "title": "07 • Bunsen Crane Drop Ignition",     "note": "Cam_04_Bunsen: Cranes down to eye level as blue cone ignites."},
+    {"beat": 8,  "frame": 324, "title": "08 • Neon Label (Parallax Start)",    "note": "Cam_05_NeonDanger: Starts left on Neon tape before lateral slide."},
+    {"beat": 9,  "frame": 384, "title": "09 • Neon + DANGER Lateral Reveal",   "note": "Cam_05_NeonDanger: Slides right revealing DANGER sticker + Neon strike."},
+    {"beat": 10, "frame": 466, "title": "10 • Hydrogen Bench-Skim Pullback",   "note": "Cam_06_Hydrogen: Pulls back from label as PSU_Right strikes blue."},
+    {"beat": 11, "frame": 538, "title": "11 • Helium Arc Orbit Strike",        "note": "Cam_07_Helium: Orbits right-to-left around stand into pale yellow."},
+    {"beat": 12, "frame": 690, "title": "12 • Calm Wide Hero Finale (All ON)", "note": "Cam_09_SlowFinale: Stately slow wide drift across all 7 stations."}
+  ]
+}

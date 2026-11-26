@@ -1,0 +1,1269 @@
+{
+  "schema_version": 1,
+  "project": "gemini_study_v2",
+  "modules": [
+    {
+      "id": "mod_argon_smoke_domain",
+      "type": "mantaflow_domain",
+      "label": "Argon Burnout Smoke Domain",
+      "target_type": "object",
+      "target_name": "S1_Argon_SmokeDomain",
+      "enabled": true,
+      "params": {
+        "resolution_max": 72,
+        "vorticity": 1.35,
+        "burning_rate": 1.22,
+        "dissolve_speed": 24,
+        "beta_buoyancy": 0.95,
+        "frame_start": 138,
+        "frame_end": 245,
+        "cache_dir": "cache_argon_smoke",
+        "domain_type": "GAS"
+      },
+      "bake_status": "unbaked",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_argon_smoke_emitter",
+      "type": "mantaflow_emitter",
+      "label": "Argon Burnout Smoke Inflow",
+      "target_type": "object",
+      "target_name": "S1_Argon_SmokeEmitter",
+      "enabled": true,
+      "params": {
+        "flow_type": "SMOKE",
+        "flow_behavior": "INFLOW",
+        "fuel_amount": 0,
+        "temperature": 1.6,
+        "velocity_z": 0.2,
+        "density": 2.2,
+        "sway_amp": 0.04,
+        "sway_freq": 0.35
+      },
+      "bake_status": "unbaked",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_argon_plasma",
+      "type": "volumetric_plasma",
+      "label": "Argon Volumetric Plasma",
+      "target_type": "material",
+      "target_name": "Mat_V2_ArgonVol",
+      "enabled": true,
+      "params": {
+        "emission_power": 135,
+        "core_color": [
+          0.64,
+          0.62,
+          1
+        ],
+        "outer_color": [
+          0.24,
+          0.1,
+          1
+        ],
+        "falloff": 0.18,
+        "striation_freq": 0,
+        "striation_speed": 0,
+        "density": 0.12
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_hydrogen_plasma",
+      "type": "volumetric_plasma",
+      "label": "Hydrogen Balmer Plasma",
+      "target_type": "material",
+      "target_name": "Mat_V2_HydrogenVol",
+      "enabled": true,
+      "params": {
+        "emission_power": 92,
+        "core_color": [
+          0.95,
+          0.45,
+          0.72
+        ],
+        "outer_color": [
+          0.22,
+          0.78,
+          0.98
+        ],
+        "falloff": 0.22,
+        "striation_freq": 0,
+        "striation_speed": 0,
+        "density": 0.1
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_neon_plasma",
+      "type": "volumetric_plasma",
+      "label": "Neon Striated Plasma",
+      "target_type": "material",
+      "target_name": "Mat_V2_NeonVol",
+      "enabled": true,
+      "params": {
+        "emission_power": 115,
+        "core_color": [
+          1,
+          0.28,
+          0.08
+        ],
+        "outer_color": [
+          0.92,
+          0.08,
+          0.04
+        ],
+        "falloff": 0.16,
+        "striation_freq": 52,
+        "striation_speed": 0.14,
+        "density": 0.11
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_turret_pivot",
+      "type": "behavior_pivot",
+      "label": "Station I Turret Swap Pivot",
+      "target_type": "object",
+      "target_name": "S1_Turret_Pivot",
+      "enabled": true,
+      "params": {
+        "target_object": "S1_Turret_Pivot",
+        "target_material": "",
+        "target_property": "rotation_euler.z",
+        "frame_start": 174,
+        "frame_end": 204,
+        "amplitude": 3.14159,
+        "frequency": 1.022,
+        "easing": "BEZIER",
+        "seed": 1
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_carbon_plume_scroll",
+      "type": "behavior_plume_scroll",
+      "label": "Carbon Plume Convection Scroll",
+      "target_type": "material",
+      "target_name": "Mat_V2_CarbonPlume",
+      "enabled": true,
+      "params": {
+        "target_object": "",
+        "target_material": "Mat_V2_CarbonPlume",
+        "target_property": "PlumePhase",
+        "frame_start": 204,
+        "frame_end": 672,
+        "amplitude": 0.016,
+        "frequency": 1,
+        "easing": "LINEAR",
+        "seed": 2
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_candle_flicker",
+      "type": "behavior_flicker",
+      "label": "Candle Key Light Flicker",
+      "target_type": "object",
+      "target_name": "Candle_Key_Light",
+      "enabled": true,
+      "params": {
+        "target_object": "Candle_Key_Light",
+        "target_material": "",
+        "target_property": "energy",
+        "frame_start": 1,
+        "frame_end": 672,
+        "amplitude": 1.6,
+        "frequency": 0.37,
+        "easing": "BEZIER",
+        "seed": 18
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_borosilicate_optics",
+      "type": "optics_borosilicate",
+      "label": "Borosilicate Tube Optics",
+      "target_type": "material",
+      "target_name": "Mat_BorosilicateGlass_V2",
+      "enabled": true,
+      "params": {
+        "outer_radius": 0.0225,
+        "wall_thickness": 0.0034,
+        "ior": 1.47,
+        "coat_weight": 0.35,
+        "shadow_bypass": true
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_scene_glare",
+      "type": "optics_glare",
+      "label": "Compositor Fog Glow",
+      "target_type": "scene",
+      "target_name": "Scene",
+      "enabled": true,
+      "params": {
+        "threshold": 3,
+        "mix": 0.18,
+        "size": 7,
+        "glare_type": "Fog Glow",
+        "quality": "High"
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    }
+  ],
+  "beats_doc": {
+    "schema_version": 1,
+    "project": "gemini_study_v2",
+    "title": "Google Gemini — 18th Century Royal Study v2 (Volumetric Physics)",
+    "fps": 24,
+    "frame_start": 1,
+    "frame_end": 672,
+    "beats": [
+      {
+        "id": "shot_01_wide_establishing",
+        "order": 1,
+        "title": "Wide — Georgian Study Dormant",
+        "notes": "",
+        "frame_start": 1,
+        "frame_end": 64,
+        "preview_frame": 38,
+        "camera": "Cam_Wide_Off",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            0.04,
+            -2.58,
+            0.61
+          ],
+          "end_loc": [
+            0,
+            -2.44,
+            0.58
+          ],
+          "target_start": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "target_end": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "focus_start": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "focus_end": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "lens_start_mm": 34,
+          "lens_end_mm": 35,
+          "fstop": 3.4,
+          "target_object": "Tgt_Cam_Wide_Off",
+          "focus_object": "Focus_Cam_Wide_Off",
+          "keyframes": [
+            {
+              "frame": 1,
+              "camera_loc": [
+                0.04,
+                -2.58,
+                0.61
+              ],
+              "target_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "focus_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "lens_mm": 34,
+              "fstop": 3.4
+            },
+            {
+              "frame": 64,
+              "camera_loc": [
+                0,
+                -2.44,
+                0.58
+              ],
+              "target_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "focus_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "lens_mm": 35,
+              "fstop": 3.4
+            }
+          ]
+        },
+        "physics_cues": [],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 12,
+            "caption": "Wide Establishing (Dormant Study)",
+            "file": "shot_01_start.png"
+          },
+          {
+            "slot": "peak",
+            "frame": 38,
+            "caption": "Candle & Moonlit Oak Drift",
+            "file": "shot_01_peak.png"
+          },
+          {
+            "slot": "end",
+            "frame": 60,
+            "caption": "Settle Before Argon",
+            "file": "shot_01_end.png"
+          }
+        ]
+      },
+      {
+        "id": "shot_02_argon_overload",
+        "order": 2,
+        "title": "Apparatus I — Argon Lights Up & Shorts Out",
+        "notes": "",
+        "frame_start": 65,
+        "frame_end": 164,
+        "preview_frame": 126,
+        "camera": "Cam_Argon_Carbon",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.85,
+            -0.78,
+            0.16
+          ],
+          "end_loc": [
+            -0.78,
+            -0.98,
+            0.31
+          ],
+          "target_start": [
+            -0.85,
+            -0.34,
+            0.08
+          ],
+          "target_end": [
+            -0.84,
+            -0.06,
+            0.27
+          ],
+          "focus_start": [
+            -0.85,
+            -0.34,
+            0.08
+          ],
+          "focus_end": [
+            -0.84,
+            -0.06,
+            0.27
+          ],
+          "lens_start_mm": 58,
+          "lens_end_mm": 48,
+          "fstop": 2.1,
+          "target_object": "Tgt_Cam_Argon_Carbon",
+          "focus_object": "Focus_Cam_Argon_Carbon",
+          "keyframes": [
+            {
+              "frame": 65,
+              "camera_loc": [
+                -0.85,
+                -0.78,
+                0.16
+              ],
+              "target_loc": [
+                -0.85,
+                -0.34,
+                0.08
+              ],
+              "focus_loc": [
+                -0.85,
+                -0.34,
+                0.08
+              ],
+              "lens_mm": 58,
+              "fstop": 2.1
+            },
+            {
+              "frame": 94,
+              "camera_loc": [
+                -0.83,
+                -0.95,
+                0.28
+              ],
+              "target_loc": [
+                -0.83,
+                -0.06,
+                0.25
+              ],
+              "focus_loc": [
+                -0.83,
+                -0.06,
+                0.25
+              ],
+              "lens_mm": 50,
+              "fstop": 2.1
+            },
+            {
+              "frame": 138,
+              "camera_loc": [
+                -0.79,
+                -0.97,
+                0.29
+              ],
+              "target_loc": [
+                -0.82,
+                -0.06,
+                0.25
+              ],
+              "focus_loc": [
+                -0.82,
+                -0.06,
+                0.25
+              ],
+              "lens_mm": 50,
+              "fstop": 2.1
+            },
+            {
+              "frame": 141,
+              "camera_loc": [
+                -0.805,
+                -0.955,
+                0.302
+              ],
+              "target_loc": [
+                -0.82,
+                -0.06,
+                0.25
+              ],
+              "focus_loc": [
+                -0.82,
+                -0.06,
+                0.25
+              ],
+              "lens_mm": 50,
+              "fstop": 2.1
+            },
+            {
+              "frame": 144,
+              "camera_loc": [
+                -0.778,
+                -0.978,
+                0.282
+              ],
+              "target_loc": [
+                -0.82,
+                -0.06,
+                0.25
+              ],
+              "focus_loc": [
+                -0.82,
+                -0.06,
+                0.25
+              ],
+              "lens_mm": 50,
+              "fstop": 2.1
+            },
+            {
+              "frame": 164,
+              "camera_loc": [
+                -0.78,
+                -0.98,
+                0.31
+              ],
+              "target_loc": [
+                -0.84,
+                -0.06,
+                0.27
+              ],
+              "focus_loc": [
+                -0.84,
+                -0.06,
+                0.27
+              ],
+              "lens_mm": 48,
+              "fstop": 2.1
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "mod_argon_plasma",
+            "cue_name": "argon_on",
+            "frame_start": 84,
+            "frame_end": 98,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          },
+          {
+            "module_id": "mod_argon_plasma",
+            "cue_name": "argon_glitch",
+            "frame_start": 118,
+            "frame_end": 132,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          },
+          {
+            "module_id": "mod_argon_smoke_domain",
+            "cue_name": "argon_pop",
+            "frame_start": 140,
+            "frame_end": 154,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 74,
+            "caption": "Parchment I — Clean 'Argon' Card",
+            "file": "shot_02_start.png"
+          },
+          {
+            "slot": "peak",
+            "frame": 126,
+            "caption": "Argon Volumetric Discharge & Filament Arcs",
+            "file": "shot_02_peak.png"
+          },
+          {
+            "slot": "end",
+            "frame": 152,
+            "caption": "Scorched Tube & Mantaflow Smoke Plume",
+            "file": "shot_02_end.png"
+          }
+        ]
+      },
+      {
+        "id": "shot_03_turret_swap_and_carbon",
+        "order": 3,
+        "title": "Apparatus I — Turret Rejects Argon -> Carbon",
+        "notes": "",
+        "frame_start": 165,
+        "frame_end": 296,
+        "preview_frame": 218,
+        "camera": "Cam_Argon_Carbon",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.78,
+            -0.98,
+            0.31
+          ],
+          "end_loc": [
+            -0.85,
+            -0.8,
+            0.21
+          ],
+          "target_start": [
+            -0.84,
+            -0.06,
+            0.27
+          ],
+          "target_end": [
+            -0.85,
+            -0.32,
+            0.1
+          ],
+          "focus_start": [
+            -0.84,
+            -0.06,
+            0.27
+          ],
+          "focus_end": [
+            -0.85,
+            -0.32,
+            0.1
+          ],
+          "lens_start_mm": 48,
+          "lens_end_mm": 56,
+          "fstop": 2.1,
+          "target_object": "Tgt_Cam_Argon_Carbon",
+          "focus_object": "Focus_Cam_Argon_Carbon",
+          "keyframes": [
+            {
+              "frame": 165,
+              "camera_loc": [
+                -0.78,
+                -0.98,
+                0.31
+              ],
+              "target_loc": [
+                -0.84,
+                -0.06,
+                0.27
+              ],
+              "focus_loc": [
+                -0.84,
+                -0.06,
+                0.27
+              ],
+              "lens_mm": 48,
+              "fstop": 2.1
+            },
+            {
+              "frame": 212,
+              "camera_loc": [
+                -0.84,
+                -0.94,
+                0.31
+              ],
+              "target_loc": [
+                -0.85,
+                -0.05,
+                0.26
+              ],
+              "focus_loc": [
+                -0.85,
+                -0.05,
+                0.26
+              ],
+              "lens_mm": 52,
+              "fstop": 2.1
+            },
+            {
+              "frame": 244,
+              "camera_loc": [
+                -0.85,
+                -0.82,
+                0.21
+              ],
+              "target_loc": [
+                -0.85,
+                -0.32,
+                0.1
+              ],
+              "focus_loc": [
+                -0.85,
+                -0.32,
+                0.1
+              ],
+              "lens_mm": 56,
+              "fstop": 2.1
+            },
+            {
+              "frame": 296,
+              "camera_loc": [
+                -0.85,
+                -0.8,
+                0.21
+              ],
+              "target_loc": [
+                -0.85,
+                -0.32,
+                0.1
+              ],
+              "focus_loc": [
+                -0.85,
+                -0.32,
+                0.1
+              ],
+              "lens_mm": 56,
+              "fstop": 2.1
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "mod_turret_pivot",
+            "cue_name": "turret_swap",
+            "frame_start": 174,
+            "frame_end": 188,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          },
+          {
+            "module_id": "mod_carbon_plume_scroll",
+            "cue_name": "carbon_on",
+            "frame_start": 204,
+            "frame_end": 218,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          },
+          {
+            "module_id": "",
+            "cue_name": "card_rewrite",
+            "frame_start": 244,
+            "frame_end": 258,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 186,
+            "caption": "Turret Swings Smoking Argon Away",
+            "file": "shot_03_start.png"
+          },
+          {
+            "slot": "peak",
+            "frame": 218,
+            "caption": "Carbon Crystal Core & Volumetric Plume",
+            "file": "shot_03_peak.png"
+          },
+          {
+            "slot": "end",
+            "frame": 284,
+            "caption": "Parchment Strikeout Argon -> Carbon",
+            "file": "shot_03_end.png"
+          }
+        ]
+      },
+      {
+        "id": "shot_04_hydrogen_label_to_balmer",
+        "order": 4,
+        "title": "Apparatus II — Hydrogen & Flint Prism",
+        "notes": "",
+        "frame_start": 297,
+        "frame_end": 408,
+        "preview_frame": 362,
+        "camera": "Cam_Hydrogen",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.04,
+            -0.78,
+            0.16
+          ],
+          "end_loc": [
+            0.22,
+            -0.94,
+            0.31
+          ],
+          "target_start": [
+            -0.04,
+            -0.34,
+            0.08
+          ],
+          "target_end": [
+            0.16,
+            -0.03,
+            0.25
+          ],
+          "focus_start": [
+            -0.04,
+            -0.34,
+            0.08
+          ],
+          "focus_end": [
+            0.16,
+            -0.03,
+            0.25
+          ],
+          "lens_start_mm": 56,
+          "lens_end_mm": 52,
+          "fstop": 2.1,
+          "target_object": "Tgt_Cam_Hydrogen",
+          "focus_object": "Focus_Cam_Hydrogen",
+          "keyframes": [
+            {
+              "frame": 297,
+              "camera_loc": [
+                -0.04,
+                -0.78,
+                0.16
+              ],
+              "target_loc": [
+                -0.04,
+                -0.34,
+                0.08
+              ],
+              "focus_loc": [
+                -0.04,
+                -0.34,
+                0.08
+              ],
+              "lens_mm": 56,
+              "fstop": 2.1
+            },
+            {
+              "frame": 338,
+              "camera_loc": [
+                0.06,
+                -0.96,
+                0.29
+              ],
+              "target_loc": [
+                0.08,
+                -0.05,
+                0.24
+              ],
+              "focus_loc": [
+                0.08,
+                -0.05,
+                0.24
+              ],
+              "lens_mm": 50,
+              "fstop": 2.1
+            },
+            {
+              "frame": 408,
+              "camera_loc": [
+                0.22,
+                -0.94,
+                0.31
+              ],
+              "target_loc": [
+                0.16,
+                -0.03,
+                0.25
+              ],
+              "focus_loc": [
+                0.16,
+                -0.03,
+                0.25
+              ],
+              "lens_mm": 52,
+              "fstop": 2.1
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "mod_hydrogen_plasma",
+            "cue_name": "hydrogen_on",
+            "frame_start": 336,
+            "frame_end": 350,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 308,
+            "caption": "Parchment II — 'Hydrogen' Card",
+            "file": "shot_04_start.png"
+          },
+          {
+            "slot": "peak",
+            "frame": 362,
+            "caption": "Volumetric Rose/Cyan Balmer Discharge",
+            "file": "shot_04_peak.png"
+          },
+          {
+            "slot": "end",
+            "frame": 400,
+            "caption": "Flint Prism & Feathered Balmer Rays",
+            "file": "shot_04_end.png"
+          }
+        ]
+      },
+      {
+        "id": "shot_05_neon_label_to_column",
+        "order": 5,
+        "title": "Apparatus III — Neon Striated Column",
+        "notes": "",
+        "frame_start": 409,
+        "frame_end": 520,
+        "preview_frame": 490,
+        "camera": "Cam_Neon",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            0.85,
+            -0.78,
+            0.16
+          ],
+          "end_loc": [
+            0.78,
+            -0.98,
+            0.33
+          ],
+          "target_start": [
+            0.85,
+            -0.34,
+            0.08
+          ],
+          "target_end": [
+            0.85,
+            0,
+            0.26
+          ],
+          "focus_start": [
+            0.85,
+            -0.34,
+            0.08
+          ],
+          "focus_end": [
+            0.85,
+            0,
+            0.26
+          ],
+          "lens_start_mm": 58,
+          "lens_end_mm": 50,
+          "fstop": 2.1,
+          "target_object": "Tgt_Cam_Neon",
+          "focus_object": "Focus_Cam_Neon",
+          "keyframes": [
+            {
+              "frame": 409,
+              "camera_loc": [
+                0.85,
+                -0.78,
+                0.16
+              ],
+              "target_loc": [
+                0.85,
+                -0.34,
+                0.08
+              ],
+              "focus_loc": [
+                0.85,
+                -0.34,
+                0.08
+              ],
+              "lens_mm": 58,
+              "fstop": 2.1
+            },
+            {
+              "frame": 466,
+              "camera_loc": [
+                0.92,
+                -0.96,
+                0.28
+              ],
+              "target_loc": [
+                0.85,
+                -0.02,
+                0.24
+              ],
+              "focus_loc": [
+                0.85,
+                -0.02,
+                0.24
+              ],
+              "lens_mm": 52,
+              "fstop": 2.1
+            },
+            {
+              "frame": 520,
+              "camera_loc": [
+                0.78,
+                -0.98,
+                0.33
+              ],
+              "target_loc": [
+                0.85,
+                0,
+                0.26
+              ],
+              "focus_loc": [
+                0.85,
+                0,
+                0.26
+              ],
+              "lens_mm": 50,
+              "fstop": 2.1
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "mod_neon_plasma",
+            "cue_name": "neon_on",
+            "frame_start": 478,
+            "frame_end": 492,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 422,
+            "caption": "Parchment III — 'Neon' Card",
+            "file": "shot_05_start.png"
+          },
+          {
+            "slot": "peak",
+            "frame": 490,
+            "caption": "Cathode Glow & Faraday Dark Space",
+            "file": "shot_05_peak.png"
+          },
+          {
+            "slot": "end",
+            "frame": 514,
+            "caption": "Volumetric Vermilion Striations & Varnish Specular",
+            "file": "shot_05_end.png"
+          }
+        ]
+      },
+      {
+        "id": "shot_06_study_hero_trio",
+        "order": 6,
+        "title": "Hero Sweep — Carbon, Hydrogen & Neon",
+        "notes": "",
+        "frame_start": 521,
+        "frame_end": 600,
+        "preview_frame": 560,
+        "camera": "Cam_Flyby",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            1.05,
+            -1.32,
+            0.46
+          ],
+          "end_loc": [
+            -0.95,
+            -1.36,
+            0.5
+          ],
+          "target_start": [
+            0.12,
+            -0.04,
+            0.24
+          ],
+          "target_end": [
+            -0.1,
+            -0.02,
+            0.24
+          ],
+          "focus_start": [
+            0.12,
+            -0.04,
+            0.24
+          ],
+          "focus_end": [
+            -0.1,
+            -0.02,
+            0.24
+          ],
+          "lens_start_mm": 42,
+          "lens_end_mm": 42,
+          "fstop": 2.8,
+          "target_object": "Tgt_Cam_Flyby",
+          "focus_object": "Focus_Cam_Flyby",
+          "keyframes": [
+            {
+              "frame": 521,
+              "camera_loc": [
+                1.05,
+                -1.32,
+                0.46
+              ],
+              "target_loc": [
+                0.12,
+                -0.04,
+                0.24
+              ],
+              "focus_loc": [
+                0.12,
+                -0.04,
+                0.24
+              ],
+              "lens_mm": 42,
+              "fstop": 2.8
+            },
+            {
+              "frame": 600,
+              "camera_loc": [
+                -0.95,
+                -1.36,
+                0.5
+              ],
+              "target_loc": [
+                -0.1,
+                -0.02,
+                0.24
+              ],
+              "focus_loc": [
+                -0.1,
+                -0.02,
+                0.24
+              ],
+              "lens_mm": 42,
+              "fstop": 2.8
+            }
+          ]
+        },
+        "physics_cues": [],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 528,
+            "caption": "Sweep Past Volumetric Neon & Balmer",
+            "file": "shot_06_start.png"
+          },
+          {
+            "slot": "peak",
+            "frame": 560,
+            "caption": "Center Hydrogen Prism & Coil",
+            "file": "shot_06_peak.png"
+          },
+          {
+            "slot": "end",
+            "frame": 594,
+            "caption": "Sweep Across Carbon Arc & Plume",
+            "file": "shot_06_end.png"
+          }
+        ]
+      },
+      {
+        "id": "shot_07_wide_resolve",
+        "order": 7,
+        "title": "Resolve — Living Study Tableau",
+        "notes": "",
+        "frame_start": 601,
+        "frame_end": 672,
+        "preview_frame": 638,
+        "camera": "Cam_Wide_Off",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.04,
+            -2.4,
+            0.58
+          ],
+          "end_loc": [
+            0,
+            -2.56,
+            0.61
+          ],
+          "target_start": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "target_end": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "focus_start": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "focus_end": [
+            0,
+            -0.02,
+            0.25
+          ],
+          "lens_start_mm": 36,
+          "lens_end_mm": 35,
+          "fstop": 3.4,
+          "target_object": "Tgt_Cam_Wide_Off",
+          "focus_object": "Focus_Cam_Wide_Off",
+          "keyframes": [
+            {
+              "frame": 601,
+              "camera_loc": [
+                -0.04,
+                -2.4,
+                0.58
+              ],
+              "target_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "focus_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "lens_mm": 36,
+              "fstop": 3.4
+            },
+            {
+              "frame": 672,
+              "camera_loc": [
+                0,
+                -2.56,
+                0.61
+              ],
+              "target_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "focus_loc": [
+                0,
+                -0.02,
+                0.25
+              ],
+              "lens_mm": 35,
+              "fstop": 3.4
+            }
+          ]
+        },
+        "physics_cues": [],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 608,
+            "caption": "Wide Pullback — Chiaroscuro Study",
+            "file": "shot_07_start.png"
+          },
+          {
+            "slot": "peak",
+            "frame": 638,
+            "caption": "All 3 Volumetric Stations Harmonious",
+            "file": "shot_07_peak.png"
+          },
+          {
+            "slot": "end",
+            "frame": 668,
+            "caption": "Final Moonlit Royal Study v2 Resolve",
+            "file": "shot_07_end.png"
+          }
+        ]
+      }
+    ],
+    "cue_defs": {
+      "argon_on": 84,
+      "argon_glitch": 118,
+      "argon_pop": 140,
+      "turret_swap": 174,
+      "carbon_on": 204,
+      "card_rewrite": 244,
+      "hydrogen_on": 336,
+      "neon_on": 478
+    }
+  },
+  "updated_at": "2026-11-26T10:42:18.019Z"
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "/Users/wschenk/.local/bin/uvx",
+      "args": ["mcp-for-blender"],
+      "env": {
+        "PATH": "/Users/wschenk/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    }
+  }
+}

@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TheFocus.AI — Blender Creative Studio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090b10'/%3E%3Crect x='3' y='3' width='4' height='26' rx='2' fill='%23f59e0b'/%3E%3Ccircle cx='19' cy='16' r='7' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ccircle cx='19' cy='16' r='2.5' fill='%23f59e0b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-studio-ready="false" data-studio-sse="connecting">
+    <div class="brand-bar" aria-hidden="true"></div>
+
+    <div class="studio-shell">
+      <header role="banner" data-testid="studio-header" class="studio-header">
+        <div class="header-top">
+          <div class="brand-cluster">
+            <div class="brand-accent" aria-hidden="true"></div>
+            <div class="brand-copy">
+              <div class="brand-eyebrow">TheFocus.AI · Blender 5.3 Workstation</div>
+              <h1 class="brand-title">Blender Creative Studio</h1>
+              <div class="brand-sub" id="projectBlendPath" data-testid="working-blend-path">
+                Loading project state...
+              </div>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <div class="control-group">
+              <label for="projectSelect" class="sr-only">Active Project</label>
+              <select
+                id="projectSelect"
+                data-testid="project-select"
+                class="select-control"
+                title="Switch active Blender project"
+              ></select>
+              <button
+                type="button"
+                id="btnDiscoverProjects"
+                data-testid="btn-discover-projects"
+                class="btn btn-subtle"
+                title="Scan workspace for additional .blend scenes"
+              >
+                Discover .blend
+              </button>
+              <span id="projectBlendStatus" class="pill pill-dim">Checking scene</span>
+            </div>
+
+            <div class="control-group">
+              <span
+                id="blenderStatusPill"
+                data-testid="blender-status"
+                class="pill pill-dim"
+                title="Live Blender MCP socket status (127.0.0.1:9876)"
+              >
+                <span class="dot" aria-hidden="true"></span>
+                <span id="blenderStatusText">Offline :9876</span>
+              </span>
+              <span id="blenderContextMeta" class="mono-meta">Scene: — · Frame: — · Cam: —</span>
+            </div>
+
+            <div class="control-group">
+              <a
+                href="/studies/report/index.html"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-link"
+                data-testid="studies-report-link"
+              >
+                Studies Report
+              </a>
+              <button
+                type="button"
+                id="btnRefreshState"
+                data-testid="btn-refresh-state"
+                class="btn btn-subtle"
+              >
+                Refresh
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Always-visible Execution Status & Job Telemetry Banner -->
+        <section
+          id="jobStatusBanner"
+          data-testid="job-status-banner"
+          class="job-telemetry"
+          aria-live="polite"
+          aria-label="Execution Status"
+        >
+          <div class="job-telemetry-row">
+            <div class="job-status-cluster">
+              <span class="telemetry-heading">Execution Status</span>
+              <span id="jobStatePill" data-testid="job-state-pill" class="pill pill-idle">Idle</span>
+              <span id="jobMetaText" data-testid="job-meta-text" class="job-meta">
+                No active subprocess
+              </span>
+            </div>
+
+            <div class="job-actions-cluster">
+              <span id="jobPercentText" class="mono-meta">0%</span>
+              <button
+                type="button"
+                id="btnCancelJob"
+                data-testid="btn-cancel-job"
+                class="btn btn-danger hidden"
+                disabled
+              >
+                Cancel Job
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-track" id="jobProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="jobProgressFill"></div>
+          </div>
+
+          <div class="job-drawers">
+            <details id="jobLogDrawer" class="telemetry-drawer">
+              <summary>Streaming Logs (<span id="jobLogCount">0</span> lines)</summary>
+              <pre id="jobLogTail" data-testid="job-log-tail" class="job-logs">Waiting for job output...</pre>
+            </details>
+            <details id="jobHistoryDrawer" class="telemetry-drawer">
+              <summary>Recent Job History (<span id="jobHistoryCount">0</span>)</summary>
+              <div id="jobHistoryList" class="job-history-list"></div>
+            </details>
+          </div>
+        </section>
+      </header>
+
+      <!-- Global Inline Alert Banner (never uses window.alert) -->
+      <div
+        id="errorBanner"
+        role="alert"
+        data-testid="error-banner"
+        class="error-banner hidden"
+      >
+        <div class="error-banner-body">
+          <strong id="errorBannerTitle">Error</strong>
+          <span id="errorBannerMessage"></span>
+        </div>
+        <button type="button" id="btnDismissError" class="btn btn-mini">Dismiss</button>
+      </div>
+
+      <!-- Non-destructive Section Jump Bar -->
+      <nav aria-label="Workstation sections" class="workspace-nav">
+        <a href="#stagePanel" class="nav-jump" data-testid="nav-stage">Stage &amp; Quick Render</a>
+        <a href="#beatsPanel" class="nav-jump" data-testid="nav-beats">Story Beats &amp; Camera</a>
+        <a href="#inspectorPanel" class="nav-jump" data-testid="nav-inspector">Scene Inspector</a>
+        <a href="#modulesPanel" class="nav-jump" data-testid="nav-modules">Physics &amp; Modules</a>
+      </nav>
+
+      <!-- Main Multi-Panel Workstation (Story Beats BEFORE Module Inputs in DOM order) -->
+      <main class="workstation-grid">
+        <div class="col-primary">
+          <!-- 1. Stage & Preview Context + Smart Quick Render -->
+          <section id="stagePanel" data-testid="stage-panel" class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Stage &amp; Preview Context</h2>
+                <div class="context-bar" id="stageContextBar" data-testid="stage-context-bar">
+                  <span class="ctx-item">Mode: <strong id="ctxMode">Still View</strong></span>
+                  <span class="ctx-item">Beat: <strong id="ctxBeat">—</strong></span>
+                  <span class="ctx-item">Frame: <strong id="ctxFrame">—</strong></span>
+                  <span class="ctx-item">Camera: <strong id="ctxCamera">—</strong></span>
+                  <span class="ctx-item">Artifact: <strong id="ctxArtifact">None rendered</strong></span>
+                </div>
+              </div>
+              <span
+                id="stalenessBadge"
+                data-testid="staleness-badge"
+                class="pill staleness-badge"
+              >
+                Fresh · Up to date
+              </span>
+            </div>
+
+            <div class="stage-tabs" role="tablist" aria-label="Stage view modes">
+              <button type="button" role="tab" class="tab" data-stage-tab="viewport" aria-selected="false">
+                Viewport View
+              </button>
+              <button type="button" role="tab" class="tab active" data-stage-tab="beat_still" aria-selected="true">
+                Still View
+              </button>
+              <button type="button" role="tab" class="tab" data-stage-tab="eevee" aria-selected="false">
+                EEVEE View
+              </button>
+              <button type="button" role="tab" class="tab" data-stage-tab="cycles_final" aria-selected="false">
+                Final View
+              </button>
+              <button type="button" role="tab" class="tab" data-stage-tab="contact_sheet" aria-selected="false">
+                Contact Sheet
+              </button>
+            </div>
+
+            <div class="stage-viewport" id="stageViewport">
+              <div id="stageMediaHost" class="stage-media-host">
+                <div id="stagePlaceholder" class="stage-placeholder">
+                  <div class="placeholder-title">No artifact rendered for this view yet</div>
+                  <div class="placeholder-sub" id="stagePlaceholderSub">
+                    Use Smart Quick Render, Render Beat Still, or Viewport Snapshot below to generate an image.
+                  </div>
+                </div>
+              </div>
+              <div class="stage-overlay">
+                <span id="stageOverlayLeft" class="badge">f1 · 0.04s</span>
+                <span id="stageOverlayRight" class="badge badge-amber">0 active cues</span>
+              </div>
+            </div>
+
+            <!-- Smart Quick-Render & Render Actions -->
+            <div class="render-bar" data-testid="render-controls">
+              <div class="render-presets">
+                <label class="inline-field">
+                  <span>Quality</span>
+                  <select id="quickQuality" data-testid="quick-quality" class="select-control">
+                    <option value="draft" selected>draft (fast)</option>
+                    <option value="viewport">viewport</option>
+                    <option value="lookdev">lookdev</option>
+                    <option value="final">final</option>
+                  </select>
+                </label>
+                <label class="inline-field">
+                  <span>Engine</span>
+                  <select id="quickEngine" data-testid="quick-engine" class="select-control">
+                    <option value="auto" selected>auto (smart)</option>
+                    <option value="eevee">eevee</option>
+                    <option value="cycles">cycles (Metal GPU)</option>
+                    <option value="workbench">workbench</option>
+                  </select>
+                </label>
+                <label class="checkbox-field" title="Bypass cached clean beats and re-render all selected targets">
+                  <input type="checkbox" id="quickForce" data-testid="quick-force" />
+                  <span>Force Re-render</span>
+                </label>
+              </div>
+
+              <div class="render-actions">
+                <button
+                  type="button"
+                  id="btnQuickRender"
+                  data-testid="btn-quick-render"
+                  class="btn btn-amber"
+                  disabled
+                >
+                  Smart Quick Render
+                </button>
+                <button
+                  type="button"
+                  id="btnRenderBeatStill"
+                  data-testid="btn-render-beat-still"
+                  class="btn btn-primary"
+                  disabled
+                >
+                  Render Beat Still
+                </button>
+                <button
+                  type="button"
+                  id="btnViewportSnapshot"
+                  data-testid="btn-viewport-snapshot"
+                  class="btn"
+                  disabled
+                >
+                  Viewport Snapshot
+                </button>
+                <button
+                  type="button"
+                  id="btnRenderAllStills"
+                  data-testid="btn-render-all-stills"
+                  class="btn"
+                  disabled
+                >
+                  All Stills
+                </button>
+                <button
+                  type="button"
+                  id="btnRenderEevee"
+                  data-testid="btn-render-eevee"
+                  class="btn"
+                  disabled
+                >
+                  EEVEE Preview
+                </button>
+                <button
+                  type="button"
+                  id="btnRenderFinal"
+                  data-testid="btn-render-final"
+                  class="btn"
+                  disabled
+                >
+                  Final 1080p
+                </button>
+              </div>
+            </div>
+
+            <div class="quick-summary" id="quickRenderSummary" data-testid="quick-render-summary">
+              <span id="quickEngineReason" class="mono-meta">Smart engine ready (auto selects EEVEE vs Cycles Metal GPU)</span>
+              <span id="cleanDirtySummary" class="mono-meta">0 clean · 0 pending</span>
+            </div>
+            <div id="stalenessReasons" class="staleness-reasons hidden"></div>
+          </section>
+
+          <!-- 2. Story Beats Timeline, CRUD & Camera/Cue Editor (MUST precede Module params in DOM) -->
+          <section id="beatsPanel" data-testid="beats-panel" class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Story Beats, Camera Motion &amp; Cues</h2>
+                <span class="mono-meta" id="timelineMeta">672 frames @ 24 fps</span>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="btnAddBeat" data-testid="btn-add-beat" class="btn btn-subtle" disabled>
+                  Add Beat
+                </button>
+                <button type="button" id="btnSaveBeats" data-testid="btn-save-beats" class="btn btn-primary" disabled>
+                  Save Beats
+                </button>
+                <button type="button" id="btnSyncBeats" data-testid="btn-sync-beats" class="btn btn-cyan" disabled>
+                  Sync to Blender
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Horizontal Timeline -->
+            <div class="timeline-wrap" id="timelineWrap" data-testid="beats-timeline">
+              <div class="playhead-line" id="timelinePlayhead"></div>
+              <div class="track-row">
+                <div class="track-label">Beats</div>
+                <div class="track-lane" id="timelineBeatsLane"></div>
+              </div>
+              <div class="track-row">
+                <div class="track-label">Cues</div>
+                <div class="track-lane" id="timelineCuesLane"></div>
+              </div>
+              <div class="timeline-scrub-bar">
+                <label class="scrub-control">
+                  <span>Playhead Frame</span>
+                  <input type="range" id="playheadScrubber" min="1" max="672" value="1" />
+                  <span id="playheadReadout" class="mono-meta">f1 (0.04s)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Beats List + Selected Beat Editor Split -->
+            <div class="beats-workspace">
+              <div class="beat-list" id="beatList" data-testid="beat-list" role="listbox" aria-label="Story beats"></div>
+
+              <div class="beat-editor-wrap" id="beatEditorWrap" data-testid="beat-editor">
+                <div class="subpanel-head">
+                  <h3 class="subpanel-title" id="beatEditorHeading">Selected Beat &amp; Camera</h3>
+                  <div class="panel-actions">
+                    <button type="button" id="btnJumpFrame" data-testid="btn-jump-frame" class="btn btn-mini" disabled>
+                      Jump Frame
+                    </button>
+                    <button type="button" id="btnPullCamera" data-testid="btn-pull-camera" class="btn btn-mini" disabled>
+                      Pull Camera
+                    </button>
+                    <button type="button" id="btnPushCamera" data-testid="btn-push-camera" class="btn btn-mini" disabled>
+                      Push Camera
+                    </button>
+                  </div>
+                </div>
+
+                <div id="beatEmptyState" class="empty-note hidden">
+                  No beats in sequence. Click <strong>Add Beat</strong> to create a story beat.
+                </div>
+
+                <form id="beatEditorForm" class="beat-form" novalidate>
+                  <div class="form-grid">
+                    <div class="field full">
+                      <label for="beatTitle">Beat Title</label>
+                      <input
+                        type="text"
+                        id="beatTitle"
+                        name="title"
+                        data-field="title"
+                        data-testid="beat-title"
+                        placeholder="Beat title..."
+                      />
+                    </div>
+                    <div class="field full">
+                      <label for="beatNotes">Beat Notes</label>
+                      <textarea
+                        id="beatNotes"
+                        name="notes"
+                        data-field="notes"
+                        data-testid="beat-notes"
+                        rows="2"
+                        placeholder="Story beat & visual notes..."
+                      ></textarea>
+                    </div>
+
+                    <div class="field">
+                      <label for="beatFrameStart">Start Frame</label>
+                      <input
+                        type="number"
+                        id="beatFrameStart"
+                        name="frame_start"
+                        data-field="frame_start"
+                        data-testid="beat-frame-start"
+                        min="1"
+                        step="1"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="beatFrameEnd">End Frame</label>
+                      <input
+                        type="number"
+                        id="beatFrameEnd"
+                        name="frame_end"
+                        data-field="frame_end"
+                        data-testid="beat-frame-end"
+                        min="1"
+                        step="1"
+                      />
+                    </div>
+
+                    <div class="field">
+                      <label for="beatPreviewFrame">Preview Frame</label>
+                      <input
+                        type="number"
+                        id="beatPreviewFrame"
+                        name="preview_frame"
+                        data-field="preview_frame"
+                        data-testid="beat-preview-frame"
+                        min="1"
+                        step="1"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="beatCamera">Camera</label>
+                      <input
+                        type="text"
+                        id="beatCamera"
+                        name="camera"
+                        data-field="camera"
+                        data-testid="beat-camera"
+                        list="sceneCameraOptions"
+                        placeholder="Cam_Wide_Off"
+                      />
+                      <datalist id="sceneCameraOptions"></datalist>
+                    </div>
+
+                    <div class="field">
+                      <label for="beatLensStart">Lens Start (mm)</label>
+                      <input
+                        type="number"
+                        id="beatLensStart"
+                        name="lens_start_mm"
+                        data-field="lens_start_mm"
+                        data-testid="beat-lens-start"
+                        min="8"
+                        max="300"
+                        step="1"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="beatLensEnd">Lens End (mm)</label>
+                      <input
+                        type="number"
+                        id="beatLensEnd"
+                        name="lens_end_mm"
+                        data-field="lens_end_mm"
+                        data-testid="beat-lens-end"
+                        min="8"
+                        max="300"
+                        step="1"
+                      />
+                    </div>
+
+                    <div class="field">
+                      <label for="beatFstop">Aperture (f-stop)</label>
+                      <input
+                        type="number"
+                        id="beatFstop"
+                        name="fstop"
+                        data-field="fstop"
+                        data-testid="beat-fstop"
+                        min="0.7"
+                        max="32"
+                        step="0.1"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="beatInterpolation">Interpolation</label>
+                      <select
+                        id="beatInterpolation"
+                        name="interpolation"
+                        data-field="interpolation"
+                        data-testid="beat-interpolation"
+                      >
+                        <option value="BEZIER">BEZIER</option>
+                        <option value="LINEAR">LINEAR</option>
+                        <option value="CONSTANT">CONSTANT</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="beatTargetObject">TRACK_TO Target Object</label>
+                      <input
+                        type="text"
+                        id="beatTargetObject"
+                        name="target_object"
+                        data-field="target_object"
+                        data-testid="beat-target-object"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="beatFocusObject">DOF Focus Object</label>
+                      <input
+                        type="text"
+                        id="beatFocusObject"
+                        name="focus_object"
+                        data-field="focus_object"
+                        data-testid="beat-focus-object"
+                      />
+                    </div>
+
+                    <div class="field full">
+                      <label>Camera Start Loc (X, Y, Z)</label>
+                      <div class="vec3">
+                        <input type="number" step="0.01" id="beatStartLocX" data-vec="start_loc.0" aria-label="Start Loc X" />
+                        <input type="number" step="0.01" id="beatStartLocY" data-vec="start_loc.1" aria-label="Start Loc Y" />
+                        <input type="number" step="0.01" id="beatStartLocZ" data-vec="start_loc.2" aria-label="Start Loc Z" />
+                      </div>
+                    </div>
+                    <div class="field full">
+                      <label>Camera End Loc (X, Y, Z)</label>
+                      <div class="vec3">
+                        <input type="number" step="0.01" id="beatEndLocX" data-vec="end_loc.0" aria-label="End Loc X" />
+                        <input type="number" step="0.01" id="beatEndLocY" data-vec="end_loc.1" aria-label="End Loc Y" />
+                        <input type="number" step="0.01" id="beatEndLocZ" data-vec="end_loc.2" aria-label="End Loc Z" />
+                      </div>
+                    </div>
+
+                    <div class="field full">
+                      <label>Target Aim Start (X, Y, Z)</label>
+                      <div class="vec3">
+                        <input type="number" step="0.01" id="beatTargetStartX" data-vec="target_start.0" aria-label="Target Start X" />
+                        <input type="number" step="0.01" id="beatTargetStartY" data-vec="target_start.1" aria-label="Target Start Y" />
+                        <input type="number" step="0.01" id="beatTargetStartZ" data-vec="target_start.2" aria-label="Target Start Z" />
+                      </div>
+                    </div>
+                    <div class="field full">
+                      <label>Target Aim End (X, Y, Z)</label>
+                      <div class="vec3">
+                        <input type="number" step="0.01" id="beatTargetEndX" data-vec="target_end.0" aria-label="Target End X" />
+                        <input type="number" step="0.01" id="beatTargetEndY" data-vec="target_end.1" aria-label="Target End Y" />
+                        <input type="number" step="0.01" id="beatTargetEndZ" data-vec="target_end.2" aria-label="Target End Z" />
+                      </div>
+                    </div>
+
+                    <div class="field full">
+                      <label>DOF Focus Start (X, Y, Z)</label>
+                      <div class="vec3">
+                        <input type="number" step="0.01" id="beatFocusStartX" data-vec="focus_start.0" aria-label="Focus Start X" />
+                        <input type="number" step="0.01" id="beatFocusStartY" data-vec="focus_start.1" aria-label="Focus Start Y" />
+                        <input type="number" step="0.01" id="beatFocusStartZ" data-vec="focus_start.2" aria-label="Focus Start Z" />
+                      </div>
+                    </div>
+                    <div class="field full">
+                      <label>DOF Focus End (X, Y, Z)</label>
+                      <div class="vec3">
+                        <input type="number" step="0.01" id="beatFocusEndX" data-vec="focus_end.0" aria-label="Focus End X" />
+                        <input type="number" step="0.01" id="beatFocusEndY" data-vec="focus_end.1" aria-label="Focus End Y" />
+                        <input type="number" step="0.01" id="beatFocusEndZ" data-vec="focus_end.2" aria-label="Focus End Z" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Per-Beat Physics & Behavior Cues -->
+                  <div class="cues-section">
+                    <div class="subpanel-head">
+                      <h4 class="subpanel-title">Beat Physics &amp; Behavior Cues</h4>
+                      <button type="button" id="btnAddCue" data-testid="btn-add-cue" class="btn btn-mini" disabled>
+                        Add Cue
+                      </button>
+                    </div>
+                    <div id="beatCuesContainer" class="beat-cues-list" data-testid="beat-cues-list"></div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="col-secondary">
+          <!-- 3. Live Blender Scene Inspector -->
+          <section id="inspectorPanel" data-testid="inspector-panel" class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Blender Scene Inspector</h2>
+                <span class="mono-meta" id="sceneInspectorMeta">Click Inspect Scene to load objects &amp; materials</span>
+              </div>
+              <button type="button" id="btnInspectScene" data-testid="btn-inspect-scene" class="btn btn-subtle">
+                Inspect Scene
+              </button>
+            </div>
+
+            <div class="inspector-toolbar">
+              <input
+                type="search"
+                id="sceneFilterInput"
+                data-testid="scene-filter"
+                placeholder="Filter objects, cameras, materials..."
+                aria-label="Filter scene tree"
+              />
+              <span id="selectedSceneTargetPill" class="pill pill-dim">Target: None</span>
+            </div>
+
+            <div id="sceneInspectorStats" class="inspector-stats"></div>
+            <div id="sceneInspectorTree" class="scene-tree" data-testid="scene-tree"></div>
+          </section>
+
+          <!-- 4. Physics & Behavior Modules Rack (all inputs prefixed mod_) -->
+          <section id="modulesPanel" data-testid="modules-panel" class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Physics &amp; Behavior Modules</h2>
+                <span class="mono-meta" id="modulesSummaryMeta">0 modules attached</span>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="btnToggleCatalog" data-testid="btn-toggle-catalog" class="btn btn-subtle" disabled>
+                  + Add Module
+                </button>
+                <button type="button" id="btnSaveModules" data-testid="btn-save-modules" class="btn btn-primary" disabled>
+                  Save Modules
+                </button>
+              </div>
+            </div>
+
+            <div class="module-pipeline-actions">
+              <button type="button" id="btnApplyModules" data-testid="btn-apply-modules" class="btn btn-cyan" disabled>
+                Apply to Scene
+              </button>
+              <button type="button" id="btnBakeModules" data-testid="btn-bake-modules" class="btn btn-amber" disabled>
+                Bake Physics in Blender
+              </button>
+            </div>
+
+            <!-- Visible Catalog Quick-Add Strip (exposes core catalog types clearly) -->
+            <div class="catalog-strip" id="catalogQuickStrip" data-testid="catalog-quick-strip"></div>
+
+            <!-- Add Module Drawer -->
+            <div id="catalogDrawer" data-testid="catalog-drawer" class="catalog-drawer hidden">
+              <div class="subpanel-head">
+                <h3 class="subpanel-title">Attach Catalog Module</h3>
+                <button type="button" id="btnCloseCatalog" class="btn btn-mini">Close</button>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="modAddType">Module Type</label>
+                  <select id="modAddType" name="mod_add_type" data-param="mod_add_type"></select>
+                </div>
+                <div class="field full">
+                  <label for="modAddLabel">Module Label</label>
+                  <input type="text" id="modAddLabel" name="mod_add_label" data-param="mod_add_label" placeholder="Custom module label" />
+                </div>
+                <div class="field">
+                  <label for="modAddTargetType">Target Type</label>
+                  <select id="modAddTargetType" name="mod_add_target_type" data-param="mod_add_target_type"></select>
+                </div>
+                <div class="field">
+                  <label for="modAddTargetName">Target Name</label>
+                  <input
+                    type="text"
+                    id="modAddTargetName"
+                    name="mod_add_target_name"
+                    data-param="mod_add_target_name"
+                    list="sceneTargetSuggestions"
+                    placeholder="Object / Material / Scene"
+                  />
+                  <datalist id="sceneTargetSuggestions"></datalist>
+                </div>
+              </div>
+              <div class="drawer-actions">
+                <button type="button" id="btnConfirmAddModule" data-testid="btn-confirm-add-module" class="btn btn-primary" disabled>
+                  Attach Module
+                </button>
+              </div>
+            </div>
+
+            <!-- Attached Module Rack Cards -->
+            <div id="moduleRackList" data-testid="module-rack-list" class="module-rack"></div>
+
+            <!-- Dynamic Parameter Inspector for Selected Module (collapsed/after Beat Editor) -->
+            <details id="moduleParamsDrawer" class="module-params-details" open>
+              <summary id="moduleParamsSummary">Selected Module Parameters</summary>
+              <div id="moduleParamsEditor" data-testid="module-params-editor" class="module-params-editor"></div>
+            </details>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

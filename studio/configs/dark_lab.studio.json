@@ -1,0 +1,1698 @@
+{
+  "schema_version": 1,
+  "project": "dark_lab",
+  "modules": [
+    {
+      "id": "mod_methane_flicker",
+      "type": "behavior_flicker",
+      "label": "Methane Burner Flame Flicker",
+      "target_type": "object",
+      "target_name": "Burner_Methane_FlameOuter",
+      "enabled": true,
+      "params": {
+        "target_object": "Burner_Methane_FlameOuter",
+        "target_material": "Mat_Burner_Methane_FlameOuter",
+        "target_property": "Strength",
+        "frame_start": 104,
+        "frame_end": 720,
+        "amplitude": 0.14,
+        "frequency": 0.85,
+        "easing": "BEZIER",
+        "seed": 202
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_argon_power_ramp",
+      "type": "behavior_power_ramp",
+      "label": "Argon Tube Ignition Ramp",
+      "target_type": "object",
+      "target_name": "Tube_Argon",
+      "enabled": true,
+      "params": {
+        "target_object": "Tube_Argon",
+        "target_material": "",
+        "target_property": "EmissionPower",
+        "frame_start": 192,
+        "frame_end": 224,
+        "amplitude": 1,
+        "frequency": 1,
+        "easing": "LINEAR",
+        "seed": 203
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    },
+    {
+      "id": "mod_darklab_glare",
+      "type": "optics_glare",
+      "label": "Dark Lab Fog Glow",
+      "target_type": "scene",
+      "target_name": "Scene",
+      "enabled": true,
+      "params": {
+        "threshold": 1.8,
+        "mix": 0.28,
+        "size": 7,
+        "glare_type": "Fog Glow",
+        "quality": "High"
+      },
+      "bake_status": "n/a",
+      "last_baked_at": null,
+      "cache_dir": null
+    }
+  ],
+  "beats_doc": {
+    "schema_version": 1,
+    "project": "dark_lab",
+    "title": "Emission Spectra Lab — 9-Shot Multi-Cam Ignition & Calm Finale (30s)",
+    "fps": 24,
+    "frame_start": 1,
+    "frame_end": 720,
+    "beats": [
+      {
+        "id": "shot_01_cam_01_wideoff",
+        "order": 1,
+        "title": "Wide Establishing (All OFF)",
+        "notes": "Calm Wide Push",
+        "frame_start": 1,
+        "frame_end": 64,
+        "preview_frame": 24,
+        "camera": "Cam_01_WideOff",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            0,
+            -2.2,
+            0.44
+          ],
+          "end_loc": [
+            0,
+            -2.02,
+            0.42
+          ],
+          "target_start": [
+            0,
+            0.03,
+            0.14
+          ],
+          "target_end": [
+            0,
+            0.03,
+            0.14
+          ],
+          "focus_start": [
+            0,
+            0.03,
+            0.14
+          ],
+          "focus_end": [
+            0,
+            0.03,
+            0.14
+          ],
+          "lens_start_mm": 38,
+          "lens_end_mm": 38,
+          "fstop": 6.3,
+          "target_object": "Tgt_Cam_01_WideOff",
+          "focus_object": "Focus_Cam_01_WideOff",
+          "keyframes": [
+            {
+              "frame": 1,
+              "camera_loc": [
+                0,
+                -2.2,
+                0.44
+              ],
+              "target_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "focus_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "lens_mm": 38,
+              "fstop": 6.3
+            },
+            {
+              "frame": 64,
+              "camera_loc": [
+                0,
+                -2.02,
+                0.42
+              ],
+              "target_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "focus_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "lens_mm": 38,
+              "fstop": 6.3
+            }
+          ]
+        },
+        "physics_cues": [],
+        "previews": [
+          {
+            "slot": "peak",
+            "frame": 24,
+            "caption": "01 • Wide Dark Lab (All OFF)",
+            "beat_num": 1
+          }
+        ]
+      },
+      {
+        "id": "shot_02_cam_02_methane",
+        "order": 2,
+        "title": "Methane — Macro Label Tilt-Up",
+        "notes": "Macro Label Tilt-Up",
+        "frame_start": 65,
+        "frame_end": 148,
+        "preview_frame": 128,
+        "camera": "Cam_02_Methane",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.88,
+            -0.44,
+            0.15
+          ],
+          "end_loc": [
+            -0.88,
+            -0.56,
+            0.23
+          ],
+          "target_start": [
+            -0.84,
+            -0.105,
+            0.005
+          ],
+          "target_end": [
+            -0.84,
+            0.02,
+            0.17
+          ],
+          "focus_start": [
+            -0.84,
+            -0.105,
+            0.005
+          ],
+          "focus_end": [
+            -0.84,
+            0.02,
+            0.17
+          ],
+          "lens_start_mm": 58,
+          "lens_end_mm": 46,
+          "fstop": 3.5,
+          "target_object": "Tgt_Cam_02_Methane",
+          "focus_object": "Focus_Cam_02_Methane",
+          "keyframes": [
+            {
+              "frame": 65,
+              "camera_loc": [
+                -0.88,
+                -0.44,
+                0.15
+              ],
+              "target_loc": [
+                -0.84,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                -0.84,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 58,
+              "fstop": 3.5
+            },
+            {
+              "frame": 84,
+              "camera_loc": [
+                -0.88,
+                -0.44,
+                0.15
+              ],
+              "target_loc": [
+                -0.84,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                -0.84,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 58,
+              "fstop": 3.5
+            },
+            {
+              "frame": 104,
+              "camera_loc": [
+                -0.9,
+                -0.54,
+                0.23
+              ],
+              "target_loc": [
+                -0.84,
+                0.02,
+                0.16
+              ],
+              "focus_loc": [
+                -0.84,
+                0.02,
+                0.16
+              ],
+              "lens_mm": 46,
+              "fstop": 3.2
+            },
+            {
+              "frame": 148,
+              "camera_loc": [
+                -0.88,
+                -0.56,
+                0.23
+              ],
+              "target_loc": [
+                -0.84,
+                0.02,
+                0.17
+              ],
+              "focus_loc": [
+                -0.84,
+                0.02,
+                0.17
+              ],
+              "lens_mm": 46,
+              "fstop": 3.2
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "mod_methane_flicker",
+            "cue_name": "methane_on",
+            "frame_start": 109,
+            "frame_end": 125,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 74,
+            "caption": "02 • Methane Label (Tilt-Up Start)",
+            "beat_num": 2
+          },
+          {
+            "slot": "peak",
+            "frame": 128,
+            "caption": "03 • Methane Flame Fires Up",
+            "beat_num": 3
+          }
+        ]
+      },
+      {
+        "id": "shot_03_cam_03_argon",
+        "order": 3,
+        "title": "Argon — Low-Angle Rack Focus",
+        "notes": "Low Bench Rack Focus",
+        "frame_start": 149,
+        "frame_end": 236,
+        "preview_frame": 218,
+        "camera": "Cam_03_Argon",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.62,
+            -0.48,
+            0.13
+          ],
+          "end_loc": [
+            -0.56,
+            -0.58,
+            0.16
+          ],
+          "target_start": [
+            -0.56,
+            -0.105,
+            0.005
+          ],
+          "target_end": [
+            -0.56,
+            0.04,
+            0.16
+          ],
+          "focus_start": [
+            -0.56,
+            -0.105,
+            0.005
+          ],
+          "focus_end": [
+            -0.56,
+            0.045,
+            0.17
+          ],
+          "lens_start_mm": 42,
+          "lens_end_mm": 38,
+          "fstop": 2.4,
+          "target_object": "Tgt_Cam_03_Argon",
+          "focus_object": "Focus_Cam_03_Argon",
+          "keyframes": [
+            {
+              "frame": 149,
+              "camera_loc": [
+                -0.62,
+                -0.48,
+                0.13
+              ],
+              "target_loc": [
+                -0.56,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                -0.56,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 42,
+              "fstop": 2.4
+            },
+            {
+              "frame": 174,
+              "camera_loc": [
+                -0.61,
+                -0.49,
+                0.13
+              ],
+              "target_loc": [
+                -0.56,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                -0.56,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 42,
+              "fstop": 2.4
+            },
+            {
+              "frame": 194,
+              "camera_loc": [
+                -0.58,
+                -0.56,
+                0.14
+              ],
+              "target_loc": [
+                -0.56,
+                0.04,
+                0.15
+              ],
+              "focus_loc": [
+                -0.56,
+                0.045,
+                0.17
+              ],
+              "lens_mm": 38,
+              "fstop": 2.6
+            },
+            {
+              "frame": 236,
+              "camera_loc": [
+                -0.56,
+                -0.58,
+                0.16
+              ],
+              "target_loc": [
+                -0.56,
+                0.04,
+                0.16
+              ],
+              "focus_loc": [
+                -0.56,
+                0.045,
+                0.17
+              ],
+              "lens_mm": 38,
+              "fstop": 2.8
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "",
+            "cue_name": "psu_left_on",
+            "frame_start": 191,
+            "frame_end": 191,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "LINEAR"
+          },
+          {
+            "module_id": "mod_argon_power_ramp",
+            "cue_name": "argon_on",
+            "frame_start": 196,
+            "frame_end": 214,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "LINEAR"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 162,
+            "caption": "04 • Argon Label (Rack Focus Start)",
+            "beat_num": 4
+          },
+          {
+            "slot": "peak",
+            "frame": 218,
+            "caption": "05 • Argon Violet Rack Focus",
+            "beat_num": 5
+          }
+        ]
+      },
+      {
+        "id": "shot_04_cam_04_bunsen",
+        "order": 4,
+        "title": "Bunsen — High Crane Drop",
+        "notes": "Overhead Crane Drop",
+        "frame_start": 237,
+        "frame_end": 312,
+        "preview_frame": 298,
+        "camera": "Cam_04_Bunsen",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.16,
+            -0.38,
+            0.34
+          ],
+          "end_loc": [
+            -0.22,
+            -0.56,
+            0.21
+          ],
+          "target_start": [
+            -0.28,
+            -0.105,
+            0.005
+          ],
+          "target_end": [
+            -0.28,
+            0,
+            0.16
+          ],
+          "focus_start": [
+            -0.28,
+            -0.105,
+            0.005
+          ],
+          "focus_end": [
+            -0.28,
+            0,
+            0.16
+          ],
+          "lens_start_mm": 48,
+          "lens_end_mm": 44,
+          "fstop": 3.5,
+          "target_object": "Tgt_Cam_04_Bunsen",
+          "focus_object": "Focus_Cam_04_Bunsen",
+          "keyframes": [
+            {
+              "frame": 237,
+              "camera_loc": [
+                -0.16,
+                -0.38,
+                0.34
+              ],
+              "target_loc": [
+                -0.28,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                -0.28,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 48,
+              "fstop": 3.5
+            },
+            {
+              "frame": 254,
+              "camera_loc": [
+                -0.16,
+                -0.38,
+                0.34
+              ],
+              "target_loc": [
+                -0.28,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                -0.28,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 48,
+              "fstop": 3.5
+            },
+            {
+              "frame": 274,
+              "camera_loc": [
+                -0.2,
+                -0.54,
+                0.2
+              ],
+              "target_loc": [
+                -0.28,
+                0,
+                0.15
+              ],
+              "focus_loc": [
+                -0.28,
+                0,
+                0.15
+              ],
+              "lens_mm": 44,
+              "fstop": 3.2
+            },
+            {
+              "frame": 312,
+              "camera_loc": [
+                -0.22,
+                -0.56,
+                0.21
+              ],
+              "target_loc": [
+                -0.28,
+                0,
+                0.16
+              ],
+              "focus_loc": [
+                -0.28,
+                0,
+                0.16
+              ],
+              "lens_mm": 44,
+              "fstop": 3.2
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "",
+            "cue_name": "bunsen_on",
+            "frame_start": 279,
+            "frame_end": 294,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 246,
+            "caption": "06 • Bunsen Label (High Crane)",
+            "beat_num": 6
+          },
+          {
+            "slot": "peak",
+            "frame": 298,
+            "caption": "07 • Bunsen Crane Drop Ignition",
+            "beat_num": 7
+          }
+        ]
+      },
+      {
+        "id": "shot_05_cam_05_neondanger",
+        "order": 5,
+        "title": "Neon — Lateral Parallax to DANGER",
+        "notes": "Lateral Parallax Reveal",
+        "frame_start": 313,
+        "frame_end": 400,
+        "preview_frame": 384,
+        "camera": "Cam_05_NeonDanger",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            -0.15,
+            -0.44,
+            0.14
+          ],
+          "end_loc": [
+            0.12,
+            -0.65,
+            0.22
+          ],
+          "target_start": [
+            0,
+            -0.105,
+            0.005
+          ],
+          "target_end": [
+            -0.06,
+            0.06,
+            0.15
+          ],
+          "focus_start": [
+            0,
+            -0.105,
+            0.005
+          ],
+          "focus_end": [
+            -0.06,
+            0.06,
+            0.15
+          ],
+          "lens_start_mm": 52,
+          "lens_end_mm": 38,
+          "fstop": 3.5,
+          "target_object": "Tgt_Cam_05_NeonDanger",
+          "focus_object": "Focus_Cam_05_NeonDanger",
+          "keyframes": [
+            {
+              "frame": 313,
+              "camera_loc": [
+                -0.15,
+                -0.44,
+                0.14
+              ],
+              "target_loc": [
+                0,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 52,
+              "fstop": 3.5
+            },
+            {
+              "frame": 334,
+              "camera_loc": [
+                -0.14,
+                -0.44,
+                0.14
+              ],
+              "target_loc": [
+                0,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 52,
+              "fstop": 3.5
+            },
+            {
+              "frame": 358,
+              "camera_loc": [
+                0.1,
+                -0.64,
+                0.22
+              ],
+              "target_loc": [
+                -0.06,
+                0.06,
+                0.15
+              ],
+              "focus_loc": [
+                -0.06,
+                0.06,
+                0.15
+              ],
+              "lens_mm": 38,
+              "fstop": 3.8
+            },
+            {
+              "frame": 400,
+              "camera_loc": [
+                0.12,
+                -0.65,
+                0.22
+              ],
+              "target_loc": [
+                -0.06,
+                0.06,
+                0.15
+              ],
+              "focus_loc": [
+                -0.06,
+                0.06,
+                0.15
+              ],
+              "lens_mm": 38,
+              "fstop": 3.8
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "",
+            "cue_name": "neon_on",
+            "frame_start": 362,
+            "frame_end": 381,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "LINEAR"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "start",
+            "frame": 324,
+            "caption": "08 • Neon Label (Parallax Start)",
+            "beat_num": 8
+          },
+          {
+            "slot": "peak",
+            "frame": 384,
+            "caption": "09 • Neon + DANGER Lateral Reveal",
+            "beat_num": 9
+          }
+        ]
+      },
+      {
+        "id": "shot_06_cam_06_hydrogen",
+        "order": 6,
+        "title": "Hydrogen — Bench-Skim Pullback",
+        "notes": "Bench-Skim Pullback",
+        "frame_start": 401,
+        "frame_end": 478,
+        "preview_frame": 466,
+        "camera": "Cam_06_Hydrogen",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            0.28,
+            -0.34,
+            0.1
+          ],
+          "end_loc": [
+            0.28,
+            -0.68,
+            0.22
+          ],
+          "target_start": [
+            0.28,
+            -0.105,
+            0.005
+          ],
+          "target_end": [
+            0.29,
+            0.04,
+            0.15
+          ],
+          "focus_start": [
+            0.28,
+            -0.105,
+            0.005
+          ],
+          "focus_end": [
+            0.29,
+            0.04,
+            0.15
+          ],
+          "lens_start_mm": 52,
+          "lens_end_mm": 42,
+          "fstop": 3.5,
+          "target_object": "Tgt_Cam_06_Hydrogen",
+          "focus_object": "Focus_Cam_06_Hydrogen",
+          "keyframes": [
+            {
+              "frame": 401,
+              "camera_loc": [
+                0.28,
+                -0.34,
+                0.1
+              ],
+              "target_loc": [
+                0.28,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0.28,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 52,
+              "fstop": 3.5
+            },
+            {
+              "frame": 418,
+              "camera_loc": [
+                0.28,
+                -0.34,
+                0.1
+              ],
+              "target_loc": [
+                0.28,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0.28,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 52,
+              "fstop": 3.5
+            },
+            {
+              "frame": 442,
+              "camera_loc": [
+                0.28,
+                -0.64,
+                0.21
+              ],
+              "target_loc": [
+                0.29,
+                0.04,
+                0.15
+              ],
+              "focus_loc": [
+                0.29,
+                0.04,
+                0.15
+              ],
+              "lens_mm": 42,
+              "fstop": 3.2
+            },
+            {
+              "frame": 478,
+              "camera_loc": [
+                0.28,
+                -0.68,
+                0.22
+              ],
+              "target_loc": [
+                0.29,
+                0.04,
+                0.15
+              ],
+              "focus_loc": [
+                0.29,
+                0.04,
+                0.15
+              ],
+              "lens_mm": 42,
+              "fstop": 3.2
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "",
+            "cue_name": "psu_right_on",
+            "frame_start": 443,
+            "frame_end": 443,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "LINEAR"
+          },
+          {
+            "module_id": "",
+            "cue_name": "hydrogen_on",
+            "frame_start": 448,
+            "frame_end": 463,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "LINEAR"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "peak",
+            "frame": 466,
+            "caption": "10 • Hydrogen Bench-Skim Pullback",
+            "beat_num": 10
+          }
+        ]
+      },
+      {
+        "id": "shot_07_cam_07_helium",
+        "order": 7,
+        "title": "Helium — Right-to-Left Arc Orbit",
+        "notes": "Arc Orbit Around Stand",
+        "frame_start": 479,
+        "frame_end": 552,
+        "preview_frame": 538,
+        "camera": "Cam_07_Helium",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            0.74,
+            -0.44,
+            0.14
+          ],
+          "end_loc": [
+            0.44,
+            -0.61,
+            0.21
+          ],
+          "target_start": [
+            0.56,
+            -0.105,
+            0.005
+          ],
+          "target_end": [
+            0.56,
+            0.04,
+            0.16
+          ],
+          "focus_start": [
+            0.56,
+            -0.105,
+            0.005
+          ],
+          "focus_end": [
+            0.56,
+            0.04,
+            0.16
+          ],
+          "lens_start_mm": 50,
+          "lens_end_mm": 44,
+          "fstop": 3.5,
+          "target_object": "Tgt_Cam_07_Helium",
+          "focus_object": "Focus_Cam_07_Helium",
+          "keyframes": [
+            {
+              "frame": 479,
+              "camera_loc": [
+                0.74,
+                -0.44,
+                0.14
+              ],
+              "target_loc": [
+                0.56,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0.56,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 50,
+              "fstop": 3.5
+            },
+            {
+              "frame": 496,
+              "camera_loc": [
+                0.73,
+                -0.44,
+                0.14
+              ],
+              "target_loc": [
+                0.56,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0.56,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 50,
+              "fstop": 3.5
+            },
+            {
+              "frame": 518,
+              "camera_loc": [
+                0.46,
+                -0.6,
+                0.21
+              ],
+              "target_loc": [
+                0.56,
+                0.04,
+                0.16
+              ],
+              "focus_loc": [
+                0.56,
+                0.04,
+                0.16
+              ],
+              "lens_mm": 44,
+              "fstop": 3.2
+            },
+            {
+              "frame": 552,
+              "camera_loc": [
+                0.44,
+                -0.61,
+                0.21
+              ],
+              "target_loc": [
+                0.56,
+                0.04,
+                0.16
+              ],
+              "focus_loc": [
+                0.56,
+                0.04,
+                0.16
+              ],
+              "lens_mm": 44,
+              "fstop": 3.2
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "",
+            "cue_name": "helium_on",
+            "frame_start": 520,
+            "frame_end": 535,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "LINEAR"
+          }
+        ],
+        "previews": [
+          {
+            "slot": "peak",
+            "frame": 538,
+            "caption": "11 • Helium Arc Orbit Strike",
+            "beat_num": 11
+          }
+        ]
+      },
+      {
+        "id": "shot_08_cam_08_propane",
+        "order": 8,
+        "title": "Propane — Diagonal Push-In",
+        "notes": "Diagonal Side Push-In",
+        "frame_start": 553,
+        "frame_end": 626,
+        "preview_frame": 590,
+        "camera": "Cam_08_Propane",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            1.02,
+            -0.52,
+            0.14
+          ],
+          "end_loc": [
+            0.88,
+            -0.55,
+            0.22
+          ],
+          "target_start": [
+            0.84,
+            -0.105,
+            0.005
+          ],
+          "target_end": [
+            0.84,
+            0.01,
+            0.17
+          ],
+          "focus_start": [
+            0.84,
+            -0.105,
+            0.005
+          ],
+          "focus_end": [
+            0.84,
+            0.01,
+            0.17
+          ],
+          "lens_start_mm": 48,
+          "lens_end_mm": 46,
+          "fstop": 3.5,
+          "target_object": "Tgt_Cam_08_Propane",
+          "focus_object": "Focus_Cam_08_Propane",
+          "keyframes": [
+            {
+              "frame": 553,
+              "camera_loc": [
+                1.02,
+                -0.52,
+                0.14
+              ],
+              "target_loc": [
+                0.84,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0.84,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 48,
+              "fstop": 3.5
+            },
+            {
+              "frame": 570,
+              "camera_loc": [
+                1.01,
+                -0.52,
+                0.14
+              ],
+              "target_loc": [
+                0.84,
+                -0.105,
+                0.005
+              ],
+              "focus_loc": [
+                0.84,
+                -0.105,
+                0.005
+              ],
+              "lens_mm": 48,
+              "fstop": 3.5
+            },
+            {
+              "frame": 590,
+              "camera_loc": [
+                0.9,
+                -0.54,
+                0.22
+              ],
+              "target_loc": [
+                0.84,
+                0.01,
+                0.16
+              ],
+              "focus_loc": [
+                0.84,
+                0.01,
+                0.16
+              ],
+              "lens_mm": 46,
+              "fstop": 3.2
+            },
+            {
+              "frame": 626,
+              "camera_loc": [
+                0.88,
+                -0.55,
+                0.22
+              ],
+              "target_loc": [
+                0.84,
+                0.01,
+                0.17
+              ],
+              "focus_loc": [
+                0.84,
+                0.01,
+                0.17
+              ],
+              "lens_mm": 46,
+              "fstop": 3.2
+            }
+          ]
+        },
+        "physics_cues": [
+          {
+            "module_id": "",
+            "cue_name": "propane_on",
+            "frame_start": 595,
+            "frame_end": 610,
+            "intensity_start": 0,
+            "intensity_end": 1,
+            "easing": "BEZIER"
+          }
+        ],
+        "previews": []
+      },
+      {
+        "id": "shot_09_cam_09_slowfinale",
+        "order": 9,
+        "title": "Wide Hero Finale (Calm Drift)",
+        "notes": "Stately Wide Drift",
+        "frame_start": 627,
+        "frame_end": 720,
+        "preview_frame": 690,
+        "camera": "Cam_09_SlowFinale",
+        "interpolation": "BEZIER",
+        "camera_motion": {
+          "start_loc": [
+            0.12,
+            -2.06,
+            0.42
+          ],
+          "end_loc": [
+            0,
+            -2.22,
+            0.44
+          ],
+          "target_start": [
+            0,
+            0.03,
+            0.14
+          ],
+          "target_end": [
+            0,
+            0.03,
+            0.14
+          ],
+          "focus_start": [
+            0,
+            0.03,
+            0.14
+          ],
+          "focus_end": [
+            0,
+            0.03,
+            0.14
+          ],
+          "lens_start_mm": 38,
+          "lens_end_mm": 38,
+          "fstop": 6.3,
+          "target_object": "Tgt_Cam_09_SlowFinale",
+          "focus_object": "Focus_Cam_09_SlowFinale",
+          "keyframes": [
+            {
+              "frame": 627,
+              "camera_loc": [
+                0.12,
+                -2.06,
+                0.42
+              ],
+              "target_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "focus_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "lens_mm": 38,
+              "fstop": 6.3
+            },
+            {
+              "frame": 720,
+              "camera_loc": [
+                0,
+                -2.22,
+                0.44
+              ],
+              "target_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "focus_loc": [
+                0,
+                0.03,
+                0.14
+              ],
+              "lens_mm": 38,
+              "fstop": 6.3
+            }
+          ]
+        },
+        "physics_cues": [],
+        "previews": [
+          {
+            "slot": "peak",
+            "frame": 690,
+            "caption": "12 • Calm Wide Hero Finale (All ON)",
+            "beat_num": 12
+          }
+        ]
+      }
+    ],
+    "cue_defs": {
+      "methane_on": {
+        "label": "Methane Burner",
+        "color": "#ff8c2b",
+        "interp": "BEZIER",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            104,
+            0
+          ],
+          [
+            109,
+            0.16
+          ],
+          [
+            116,
+            0.58
+          ],
+          [
+            125,
+            1.24
+          ],
+          [
+            136,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "psu_left_on": {
+        "label": "PSU Left (Argon/Neon)",
+        "color": "#ef4444",
+        "interp": "LINEAR",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            186,
+            0
+          ],
+          [
+            191,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "argon_on": {
+        "label": "Argon Tube",
+        "color": "#a855f7",
+        "interp": "LINEAR",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            192,
+            0
+          ],
+          [
+            196,
+            0.24
+          ],
+          [
+            199,
+            0.06
+          ],
+          [
+            204,
+            0.68
+          ],
+          [
+            207,
+            0.26
+          ],
+          [
+            214,
+            1.22
+          ],
+          [
+            224,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "bunsen_on": {
+        "label": "Bunsen Burner",
+        "color": "#38bdf8",
+        "interp": "BEZIER",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            274,
+            0
+          ],
+          [
+            279,
+            0.18
+          ],
+          [
+            286,
+            0.65
+          ],
+          [
+            294,
+            1.2
+          ],
+          [
+            304,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "neon_on": {
+        "label": "Neon Tube",
+        "color": "#fb7185",
+        "interp": "LINEAR",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            358,
+            0
+          ],
+          [
+            362,
+            0.18
+          ],
+          [
+            365,
+            0.05
+          ],
+          [
+            370,
+            0.62
+          ],
+          [
+            373,
+            0.22
+          ],
+          [
+            381,
+            1.28
+          ],
+          [
+            391,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "psu_right_on": {
+        "label": "PSU Right (H2/He)",
+        "color": "#f43f5e",
+        "interp": "LINEAR",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            438,
+            0
+          ],
+          [
+            443,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "hydrogen_on": {
+        "label": "Hydrogen Tube",
+        "color": "#60a5fa",
+        "interp": "LINEAR",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            444,
+            0
+          ],
+          [
+            448,
+            0.25
+          ],
+          [
+            451,
+            0.08
+          ],
+          [
+            456,
+            0.72
+          ],
+          [
+            463,
+            1.2
+          ],
+          [
+            471,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "helium_on": {
+        "label": "Helium Tube",
+        "color": "#facc15",
+        "interp": "LINEAR",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            516,
+            0
+          ],
+          [
+            520,
+            0.28
+          ],
+          [
+            523,
+            0.1
+          ],
+          [
+            528,
+            0.78
+          ],
+          [
+            535,
+            1.22
+          ],
+          [
+            544,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      },
+      "propane_on": {
+        "label": "Propane Burner",
+        "color": "#f97316",
+        "interp": "BEZIER",
+        "keys": [
+          [
+            1,
+            0
+          ],
+          [
+            590,
+            0
+          ],
+          [
+            595,
+            0.18
+          ],
+          [
+            602,
+            0.62
+          ],
+          [
+            610,
+            1.28
+          ],
+          [
+            620,
+            1
+          ],
+          [
+            720,
+            1
+          ]
+        ]
+      }
+    },
+    "rim_light_energy": [
+      [
+        1,
+        15
+      ],
+      [
+        64,
+        14.5
+      ],
+      [
+        240,
+        11.5
+      ],
+      [
+        480,
+        9
+      ],
+      [
+        626,
+        8
+      ],
+      [
+        720,
+        8
+      ]
+    ]
+  },
+  "updated_at": "2026-11-26T10:42:18.025Z"
+}

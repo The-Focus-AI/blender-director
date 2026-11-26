@@ -1,0 +1,16 @@
+{
+  "name": "blender-director",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "node studio/server.mjs",
+    "test": "node --test studio/tests/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "study:report": "python3 .agents/skills/study-inspector/scripts/generate_study_report.py --input studies --output studies/report",
+    "study:verify": "python3 .agents/skills/study-inspector/scripts/verify_report.py --report studies/report"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0"
+  }
+}
